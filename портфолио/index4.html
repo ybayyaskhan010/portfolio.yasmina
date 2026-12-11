@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система оценки успеваемости</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #eef2f8;
+            color: #26334a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3459a5;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: #3459a5;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd4e2;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4169d8;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #4169d8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2f50ad;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f4f6fb;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .error {
+            color: #d33b3b;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #25834b;
+            font-weight: bold;
+        }
+
+        .result-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #dce2ec;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Система оценки успеваемости</h1>
+
+        <h2>Информация о студенте</h2>
+
+        <label for="studentName">Имя студента:</label>
+        <input type="text" id="studentName" placeholder="Введите имя">
+
+        <h2>Оценки студента</h2>
+
+        <label for="grade1">Первая оценка (0–100):</label>
+        <input type="number" id="grade1" min="0" max="100" step="1" placeholder="Например, 90">
+
+        <label for="grade2">Вторая оценка (0–100):</label>
+        <input type="number" id="grade2" min="0" max="100" step="1" placeholder="Например, 85">
+
+        <label for="grade3">Третья оценка (0–100):</label>
+        <input type="number" id="grade3" min="0" max="100" step="1" placeholder="Например, 95">
+
+        <label for="tasks">Количество выполненных заданий (0–10):</label>
+        <input type="number" id="tasks" min="0" max="10" step="1" placeholder="Например, 10">
+
+        <button onclick="checkPerformance()">
+            Проверить успеваемость
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script src="script4.js"></script>
+
+</body>
+</html>

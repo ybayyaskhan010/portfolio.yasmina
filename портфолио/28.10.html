@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диагностика и обслуживание ПК | Портфолио</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* ШАПКА */
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #4169d8;
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-navigation a {
+    font-size: 14px;
+    color: #17243b;
+    transition: 0.3s;
+}
+
+.main-navigation a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #667085;
+    font-size: 14px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    padding: 75px 0;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #667085;
+    font-size: 17px;
+    max-width: 750px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* ОСНОВНОЕ СОДЕРЖАНИЕ */
+
+.content-section {
+    padding: 35px 0;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+/* КАРТОЧКИ */
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e9ecf3;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px #17243b12;
+    border-color: #d5def5;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #17243b;
+}
+
+.card p {
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+    color: #667085;
+}
+
+.card li {
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.card li::marker {
+    color: #4169d8;
+}
+
+/* ТАБЛИЦЫ */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 550px;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e9ecf3;
+    color: #667085;
+}
+
+tr:hover td {
+    background: #f3f6ff;
+}
+
+/* СХЕМА */
+
+.schema {
+    background: #f3f6ff;
+    border: 1px solid #e1e8fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.schema div {
+    background: white;
+    padding: 14px;
+    margin: 10px auto;
+    border-radius: 9px;
+    max-width: 650px;
+    border: 1px solid #e3e9f5;
+    color: #4169d8;
+    font-weight: bold;
+}
+
+/* НАВИГАЦИЯ */
+
+.page-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.page-button {
+    display: inline-block;
+    background: #4169d8;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.page-button:hover {
+    background: #294eb5;
+    transform: translateY(-3px);
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.footer-note {
+    color: #aab3c4;
+}
+
+/* КНОПКА МЕНЮ */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px #4169d855;
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #294eb5;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -10px 0 35px #17243b20;
+    transition: right 0.35s ease;
+}
+
+.menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecf3;
+    padding-bottom: 18px;
+}
+
+.panel-heading h2 {
+    color: #4169d8;
+    font-size: 23px;
+}
+
+.close-menu {
+    font-size: 30px;
+    cursor: pointer;
+    color: #17243b;
+}
+
+.panel-description {
+    color: #8992a3;
+    font-size: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ПОДРАЗДЕЛЫ В МЕНЮ */
+
+.panel-group {
+    margin-bottom: 22px;
+}
+
+.panel-group h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #17243b;
+}
+
+.panel-group a {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.panel-group a:hover {
+    background: #edf1ff;
+    color: #4169d8;
+    padding-left: 18px;
+}
+
+/* ЗАТЕМНЕНИЕ */
+
+.panel-overlay {
+    position: fixed;
+    inset: 0;
+    background: #17243b70;
+    z-index: 110;
+    display: none;
+}
+
+.menu-toggle:checked ~ .panel-overlay {
+    display: block;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 850px) {
+    .header-text {
+        display: none;
+    }
+
+    .main-navigation {
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .main-navigation a {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu-icon {
+        right: 18px;
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+
+    .menu-icon:hover {
+        transform: scale(1.08);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ МЕНЮ -->
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<!-- БОКОВАЯ ПАНЕЛЬ -->
+
+<aside class="side-panel">
+
+    <div class="panel-heading">
+        <h2>Мои разделы</h2>
+        <label for="menu-toggle" class="close-menu">×</label>
+    </div>
+
+    <p class="panel-description">НАВИГАЦИЯ ПО ПОРТФОЛИО</p>
+
+    <div class="panel-group">
+        <a href="основы it.html" target="_blank"><h3>01. Основы IT</h3></a>
+        <a href="27.10.html"target="_blank">Техника безопасности</a>
+        <a href="28.10.html"target="_blank">Диагностика и обслуживание ПК</a>
+        <a href="02.11.html"target="_blank">Операционные системы</a>
+        <a href="03.11.html"target="_blank">Программное обеспечение</a>
+        <a href="04.11.html"target="_blank">Информационная безопасность</a>
+        <a href="05.11.html"target="_blank">Диагностика компьютера</a>
+
+    </div>
+
+     <div class="panel-group">
+      <a href="figma.html" target="_blank"> <h3>02. Figma</h3></a>
+        <a href="https://www.figma.com/proto/OWILa0JiCRt6Q0PGHw4MfH/Untitled?node-id=1-2&p=f&t=yq1GYcPKTLefaDts-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank">Приют для животных</a>
+        <a href="https://www.figma.com/proto/5DxLpF1rvUGk0SHa8kyNQm/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B0%D0%B3%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%BE?node-id=1-4&starting-point-node-id=1%3A4&t=TS1jW0F9cPwpt5KJ-1" target="_blank">Туристическое агентство</a>
+        <a href="https://www.figma.com/proto/QJgup3afyhsXkHGqMxpazu/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0?node-id=1-2&starting-point-node-id=1%3A2&t=TLKRxtyviqux7UsX-1" target="_blank">Электронная библиотека</a>
+    </div>
+
+
+
+
+    <div class="panel-group">
+        <a href="javascript.html"target="_blank"> <h3>03. JavaScript</h3> </a>
+        <a href="index.html #student-card"target="_blank">Карточка студента</a>
+        <a href="index4.html #calculator"target="_blank">Система оценки успеваемости</a>
+        <a href="index6.html #journal"target="_blank">Электронный журнал</a>
+        <a href="index7.html #arrays"target="_blank">Работа с массивами</a>
+        <a href="index8.html #objects"target="_blank">Работа с объектами</a>
+    </div>
+
+    <div class="panel-group">
+        <a href="uxui.html"target="_blank"> <h3>04. UX/UI-дизайн</h3></a>
+    </div>
+
+    <div class="panel-group">
+      <a href="html css.html"target="_blank"><h3>05. HTML и CSS</h3></a>
+           </div>
+
+    <div class="panel-group">
+        <a href="базаданных.html"target="_blank"><h3>06. Базы данных</h3></a>
+           </div>
+</aside>
+
+<label for="menu-toggle" class="panel-overlay"></label>
+
+<!-- ШАПКА -->
+
+<header>
+    <div class="container header-content">
+        <div class="logo">PERSONAL PORTFOLIO</div>
+
+        <nav class="main-navigation">
+            <a href="главная портфолио.html" target="_blank">Портфолио</a>
+            <a href="02.11.html" target="_blank">Следующий раздел</a>
+        </nav>
+
+        <div class="header-text">Портфолио · 2026</div>
+    </div>
+</header>
+
+<main>
+<div class="container">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero">
+        <div class="subtitle">РАЗДЕЛ 02 · ОСНОВЫ IT</div>
+
+        <h1>Диагностика и обслуживание ПК</h1>
+
+        <p>
+            Изучение компонентов компьютера, характеристик оборудования,
+            проверка периферийных устройств и поиск неисправностей.
+        </p>
+
+        <div class="hero-line"></div>
+    </section>
+
+    <!-- 02 -->
+
+    <section class="content-section">
+        <h2 class="section-title">2. Внутренние и внешние устройства компьютера</h2>
+
+        <p class="section-description">
+            Основные компоненты компьютера и их назначение.
+        </p>
+
+        <div class="card">
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Устройство</th><th>Тип</th><th>Назначение</th></tr>
+                <tr><td>Процессор</td><td>Внутреннее</td><td>Выполняет вычисления и команды программ</td></tr>
+                <tr><td>Материнская плата</td><td>Внутреннее</td><td>Соединяет основные компоненты компьютера</td></tr>
+                <tr><td>Оперативная память</td><td>Внутреннее</td><td>Временно хранит данные работающих программ</td></tr>
+                <tr><td>SSD или HDD</td><td>Внутреннее</td><td>Хранит файлы и программы</td></tr>
+                <tr><td>Видеокарта</td><td>Внутреннее</td><td>Обрабатывает графику и выводит изображение</td></tr>
+                <tr><td>Блок питания</td><td>Внутреннее</td><td>Обеспечивает компоненты электрической энергией</td></tr>
+                <tr><td>Система охлаждения</td><td>Внутреннее</td><td>Отводит тепло от компонентов</td></tr>
+                <tr><td>Сетевая карта</td><td>Внутреннее</td><td>Обеспечивает подключение к сети</td></tr>
+                <tr><td>Монитор</td><td>Внешнее</td><td>Показывает изображение</td></tr>
+                <tr><td>Клавиатура</td><td>Внешнее</td><td>Используется для ввода текста и команд</td></tr>
+                <tr><td>Мышь</td><td>Внешнее</td><td>Управляет курсором</td></tr>
+                <tr><td>Принтер</td><td>Внешнее</td><td>Печатает документы и изображения</td></tr>
+                <tr><td>Сканер и МФУ</td><td>Внешнее</td><td>Сканируют документы, МФУ также печатает</td></tr>
+                <tr><td>Наушники и колонки</td><td>Внешнее</td><td>Воспроизводят звук</td></tr>
+                <tr><td>Веб-камера</td><td>Внешнее</td><td>Передаёт видео</td></tr>
+                <tr><td>Флеш-накопитель</td><td>Внешнее</td><td>Переносит и хранит файлы</td></tr>
+                <tr><td>Роутер</td><td>Внешнее</td><td>Обеспечивает подключение устройств к сети</td></tr>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 -->
+
+    <section class="content-section">
+        <h2 class="section-title">3. Схема материнской платы</h2>
+
+        <p class="section-description">
+            Основные элементы материнской платы и их расположение.
+        </p>
+
+        <div class="card">
+            <p>
+                Материнская плата соединяет все основные компоненты компьютера.
+                Расположение элементов может отличаться в зависимости от модели.
+            </p>
+
+            <div class="schema">
+                <div>Сокет процессора (CPU)</div>
+                <div>Слоты оперативной памяти (RAM)</div>
+                <div>Разъём PCI Express для видеокарты</div>
+                <div>Разъём M.2 для SSD</div>
+                <div>Чипсет</div>
+                <div>Разъёмы SATA для накопителей</div>
+                <div>Разъём питания 24-pin</div>
+                <div>Разъём питания процессора</div>
+                <div>Задняя панель портов USB, HDMI, Ethernet и аудио</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 -->
+
+    <section class="content-section">
+        <h2 class="section-title">4. Сравнение характеристик процессоров</h2>
+
+        <div class="card">
+            <p>
+                При выборе процессора важно учитывать количество ядер и потоков,
+                частоту, объём кэш-памяти, энергопотребление и совместимость
+                с материнской платой.
+            </p>
+
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Процессор</th><th>Производитель</th><th>Тип</th><th>Особенности</th></tr>
+                <tr><td>Core i5-12400</td><td>Intel</td><td>Настольный</td><td>Подходит для повседневных задач и учёбы</td></tr>
+                <tr><td>Core i7-12700H</td><td>Intel</td><td>Мобильный</td><td>Предназначен для ноутбуков и многозадачности</td></tr>
+                <tr><td>Ryzen 5 5600</td><td>AMD</td><td>Настольный</td><td>Подходит для игр и обычной работы</td></tr>
+                <tr><td>Ryzen 7 9700X</td><td>AMD</td><td>Настольный</td><td>Процессор для производительных систем</td></tr>
+            </table>
+            </div>
+
+            <h3>Основные параметры процессора</h3>
+            <ul>
+                <li><b>Ядра и потоки</b> — влияют на выполнение нескольких задач одновременно.</li>
+                <li><b>Тактовая частота</b> — показывает скорость выполнения операций.</li>
+                <li><b>Кэш-память</b> — хранит часто используемые данные.</li>
+                <li><b>Энергопотребление</b> — показывает требования к питанию и охлаждению.</li>
+                <li><b>Сокет</b> — определяет совместимость с материнской платой.</li>
+                <li><b>Встроенная графика</b> — позволяет выводить изображение без отдельной видеокарты.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 05 -->
+
+    <section class="content-section">
+        <h2 class="section-title">5. Характеристики оперативной памяти</h2>
+
+        <div class="card">
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Характеристика</th><th>Описание</th></tr>
+                <tr><td>Тип памяти</td><td>DDR4 или DDR5 — поколение оперативной памяти</td></tr>
+                <tr><td>Объём</td><td>Количество данных, которые могут временно храниться</td></tr>
+                <tr><td>Частота</td><td>Показывает скорость обмена данными</td></tr>
+                <tr><td>Задержка</td><td>Время отклика памяти</td></tr>
+                <tr><td>Канальность</td><td>Одноканальный или двухканальный режим работы</td></tr>
+                <tr><td>Форм-фактор</td><td>DIMM для настольных ПК, SO-DIMM для ноутбуков</td></tr>
+                <tr><td>Напряжение</td><td>Электрическое напряжение, необходимое для работы</td></tr>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 -->
+
+    <section class="content-section">
+        <h2 class="section-title">6. Последовательность диагностики накопителя</h2>
+
+        <div class="card">
+            <ol>
+                <li>Создать резервную копию важных файлов.</li>
+                <li>Проверить свободное место на диске.</li>
+                <li>Посмотреть состояние накопителя с помощью подходящей диагностической программы.</li>
+                <li>Проверить диск встроенными средствами Windows.</li>
+                <li>При необходимости проверить подключение кабелей и разъёмов.</li>
+                <li>Обратить внимание на необычные звуки HDD и другие признаки неисправности.</li>
+                <li>При обнаружении физических повреждений прекратить использование и обратиться к специалисту.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 07 -->
+
+    <section class="content-section">
+        <h2 class="section-title">7. Диагностика клавиатуры и мыши</h2>
+
+        <div class="card">
+            <ol>
+                <li>Проверить подключение устройства или заряд батареи.</li>
+                <li>Для проводного устройства попробовать другой USB-порт.</li>
+                <li>Перезагрузить компьютер.</li>
+                <li>Проверить настройки клавиатуры и мыши.</li>
+                <li>Открыть диспетчер устройств и проверить состояние драйверов.</li>
+                <li>Подключить устройство к другому компьютеру для проверки.</li>
+                <li>Если проблема сохраняется, обратиться к специалисту или заменить устройство.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 08 -->
+
+    <section class="content-section">
+        <h2 class="section-title">8. Настройка принтера и монитора</h2>
+
+        <div class="card">
+            <h3>Настройка принтера</h3>
+            <ol>
+                <li>Определить модель принтера.</li>
+                <li>Подключить устройство к компьютеру и электропитанию.</li>
+                <li>Установить драйвер с официального сайта производителя.</li>
+                <li>Выбрать принтер в настройках Windows.</li>
+                <li>Назначить его основным при необходимости.</li>
+                <li>Напечатать пробную страницу.</li>
+            </ol>
+
+            <h3>Настройка монитора</h3>
+            <ol>
+                <li>Проверить кабель питания и подключения к компьютеру.</li>
+                <li>Выбрать правильный источник сигнала.</li>
+                <li>Открыть параметры экрана Windows.</li>
+                <li>Установить рекомендуемое разрешение.</li>
+                <li>Выбрать поддерживаемую частоту обновления.</li>
+                <li>Проверить качество изображения.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 09 -->
+
+    <section class="content-section">
+        <h2 class="section-title">9. Профилактическое обслуживание компьютера</h2>
+
+        <div class="card">
+            <ul>
+                <li>Регулярно очищать корпус от пыли безопасным способом при отключённом питании.</li>
+                <li>Следить за обновлениями операционной системы и программ.</li>
+                <li>Проводить проверку антивирусом.</li>
+                <li>Проверять состояние накопителя.</li>
+                <li>Создавать резервные копии важных файлов.</li>
+                <li>Следить за исправностью кабелей и разъёмов.</li>
+                <li>Не закрывать вентиляционные отверстия корпуса.</li>
+                <li>Удалять ненужные программы через штатные средства и только с разрешения администратора.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 10 -->
+
+    <section class="content-section">
+        <h2 class="section-title">10. Общий алгоритм поиска неисправностей периферии</h2>
+
+        <div class="card">
+            <ol>
+                <li>Определить, какое устройство работает неправильно.</li>
+                <li>Записать проявление неисправности.</li>
+                <li>Проверить питание и кабели.</li>
+                <li>Проверить правильность подключения.</li>
+                <li>Проверить настройки устройства.</li>
+                <li>Перезагрузить компьютер или устройство.</li>
+                <li>Проверить драйверы.</li>
+                <li>Попробовать другой порт или компьютер.</li>
+                <li>Если проблема не устранена, сообщить специалисту.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 11 -->
+
+    <section class="content-section">
+        <h2 class="section-title">11. Типичные неисправности монитора</h2>
+
+        <div class="card">
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Неисправность</th><th>Возможная причина</th><th>Решение</th></tr>
+                <tr><td>Нет изображения</td><td>Нет питания или сигнала</td><td>Проверить кабель и питание</td></tr>
+                <tr><td>Мерцание экрана</td><td>Неправильная частота обновления или кабель</td><td>Проверить настройки и подключение</td></tr>
+                <tr><td>Полосы на экране</td><td>Повреждение кабеля или матрицы</td><td>Проверить подключение, обратиться в сервис</td></tr>
+                <tr><td>Неправильные цвета</td><td>Сбиты настройки изображения</td><td>Проверить настройки монитора</td></tr>
+                <tr><td>Слишком тёмное изображение</td><td>Низкая яркость</td><td>Отрегулировать яркость</td></tr>
+                <tr><td>Неподдерживаемое разрешение</td><td>Выбрано неподходящее разрешение</td><td>Установить рекомендуемое разрешение</td></tr>
+                <tr><td>Пропадает сигнал</td><td>Ненадёжное подключение</td><td>Проверить кабель и разъёмы</td></tr>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 -->
+
+    <section class="content-section">
+        <h2 class="section-title">12. Неисправности микрофона, колонок и гарнитуры</h2>
+
+        <div class="card">
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Проблема</th><th>Возможная причина</th><th>Способ решения</th></tr>
+                <tr><td>Нет звука</td><td>Отключено устройство или выбрано другое устройство вывода</td><td>Проверить громкость и настройки звука</td></tr>
+                <tr><td>Тихий звук</td><td>Низкий уровень громкости</td><td>Настроить громкость</td></tr>
+                <tr><td>Посторонний шум</td><td>Плохое подключение или помехи</td><td>Проверить кабель и разъём</td></tr>
+                <tr><td>Микрофон не определяется</td><td>Нет разрешения или драйвера</td><td>Проверить настройки доступа и драйверы</td></tr>
+                <tr><td>Работает только один канал</td><td>Повреждён кабель или разъём</td><td>Проверить подключение и устройство</td></tr>
+                <tr><td>Звук прерывается</td><td>Ненадёжный контакт или беспроводное соединение</td><td>Проверить кабель, заряд и подключение</td></tr>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13 -->
+
+    <section class="content-section">
+        <h2 class="section-title">13. Неисправности веб-камеры</h2>
+
+        <div class="card">
+            <div class="table-wrapper">
+            <table>
+                <tr><th>Проблема</th><th>Возможная причина</th><th>Решение</th></tr>
+                <tr><td>Камера не определяется</td><td>Проблема подключения или драйвера</td><td>Проверить USB-порт и драйвер</td></tr>
+                <tr><td>Чёрное изображение</td><td>Камера закрыта или занята другой программой</td><td>Проверить объектив и закрыть другие приложения</td></tr>
+                <tr><td>Плохое качество видео</td><td>Недостаточное освещение или загрязнение объектива</td><td>Улучшить освещение и очистить объектив</td></tr>
+                <tr><td>Не работает микрофон</td><td>Отключён доступ к микрофону</td><td>Проверить разрешения и настройки звука</td></tr>
+                <tr><td>Приложение не имеет доступа</td><td>Запрещено использование камеры</td><td>Разрешить доступ в настройках конфиденциальности</td></tr>
+            </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14 -->
+
+    <section class="content-section">
+        <h2 class="section-title">14. Общий алгоритм диагностики, ремонта и тестирования</h2>
+
+        <div class="card">
+            <ol>
+                <li>Получить информацию о неисправности от пользователя.</li>
+                <li>Определить модель и тип устройства.</li>
+                <li>Осмотреть устройство снаружи, не разбирая его.</li>
+                <li>Попробовать повторить проблему.</li>
+                <li>Проверить кабели, питание, разъёмы и настройки.</li>
+                <li>Проверить драйверы и программное обеспечение.</li>
+                <li>Определить возможную причину неисправности.</li>
+                <li>Выполнить разрешённые простые действия по устранению проблемы.</li>
+                <li>При необходимости передать устройство специалисту.</li>
+                <li>Проверить работу устройства после устранения неисправности.</li>
+                <li>Записать результат диагностики и выполненные действия.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ПЕРЕХОД МЕЖДУ СТРАНИЦАМИ -->
+
+    <div class="page-links">
+    <a href="27.10.html" class="page-button" target="_blank">Предыдущая страница</a>
+
+    <div class="page-right">
+        <a href="02.11.html" class="page-button" target="_blank">Следующая страница</a>
+    </div>
+</div>
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+    <div class="container footer-content">
+        <div>2026 Ясмина Байясхан · WD-2-135</div>
+
+        <div class="footer-note">
+            Учебный проект · Портфолио веб-дизайнера
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

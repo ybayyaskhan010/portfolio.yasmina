@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Электронный журнал успеваемости</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f3f6fb;
+  --surface: #fff;
+  --text: #26344d;
+  --muted: #8190a6;
+  --line: #e7edf5;
+  --blue: #4169d8;
+  --blue-dark: #23365d;
+  --blue-soft: #edf2ff;
+  --green: #20865a;
+  --green-soft: #eaf7f0;
+  --red: #c34d56;
+  --red-soft: #fff0f0;
+  --amber: #a96a16;
+  --shadow: 0 8px 28px rgba(36,56,91,.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--blue-dark);
+  color: #fff;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  padding: 0 12px 28px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: #aebbd2;
+  margin-top: 8px;
+}
+
+.navigation {
+  display: grid;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.nav-button {
+  border: 0;
+  background: transparent;
+  color: #c5cee0;
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: 9px;
+  font: 600 12px Inter;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: #354b76;
+  color: #fff;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 24px 10px 0;
+}
+
+.sidebar-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #aebbd2;
+  margin-bottom: 14px;
+}
+
+.theme-button {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #60749b;
+  background: transparent;
+  color: #fff;
+  border-radius: 8px;
+  font: 600 11px Inter;
+  cursor: pointer;
+}
+
+.main-content {
+  min-width: 0;
+  flex: 1;
+  padding: 30px 36px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 27px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.topbar h1 {
+  font-size: 26px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.date-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.save-state {
+  font-size: 11px;
+  color: var(--green);
+  background: var(--green-soft);
+  padding: 8px 11px;
+  border-radius: 20px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.welcome-panel {
+  background: linear-gradient(110deg,#263c68,#4169b9);
+  border-radius: 16px;
+  color: #fff;
+  padding: 30px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.welcome-panel h2 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.welcome-panel p {
+  color: #d5def0;
+  max-width: 590px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.eyebrow.light {
+  color: #b8c8ea;
+}
+
+.welcome-side {
+  min-width: 180px;
+  border-left: 1px solid rgba(255,255,255,.22);
+  padding-left: 28px;
+  display: grid;
+  gap: 7px;
+}
+
+.welcome-side-label,
+.welcome-side span:last-child {
+  font-size: 11px;
+  color: #d5def0;
+}
+
+.welcome-side strong {
+  font-size: 38px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat-card,
+.panel,
+.board-column {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  padding: 19px 20px;
+  display: grid;
+  gap: 9px;
+}
+
+.stat-card span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stat-card strong {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
+.stat-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h3,
+.section-intro h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.panel-heading p,
+.section-intro p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.content-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.two-columns {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.students-layout {
+  grid-template-columns: 1.1fr .9fr;
+  margin-bottom: 20px;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: 700 11px Inter;
+  cursor: pointer;
+}
+
+.recent-list,
+.deadline-list {
+  display: grid;
+  gap: 10px;
+}
+
+.recent-item,
+.deadline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recent-item:last-child,
+.deadline-item:last-child {
+  border-bottom: 0;
+}
+
+.recent-name {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.recent-meta {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.grade-chip,
+.status-chip {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grade-chip {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.status-pass {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-fail,
+.status-late {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.status-soon {
+  background: #fff5e6;
+  color: var(--amber);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.form-grid label,
+.panel > label {
+  display: grid;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 11px 12px;
+  font: 12px Inter;
+  outline: none;
+  min-width: 0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(65,105,216,.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font: 700 11px Inter;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary-button {
+  background: var(--blue);
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: #3156c0;
+}
+
+.secondary-button {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.secondary-button:hover {
+  background: #dfe8ff;
+}
+
+.danger-button {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.message {
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 12px;
+  min-height: 14px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 210px;
+}
+
+.toolbar select {
+  width: auto;
+  min-width: 150px;
+}
+
+.count-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 720px;
+}
+
+th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.student-cell {
+  font-weight: 700;
+}
+
+.student-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.table-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.small-button {
+  border: 0;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font: 600 10px Inter;
+  cursor: pointer;
+}
+
+.small-button.delete {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.section-intro {
+  margin-bottom: 18px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.board-column {
+  padding: 16px;
+  min-height: 360px;
+}
+
+.board-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.board-title h3 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.board-title span {
+  background: var(--bg);
+  padding: 5px 8px;
+  border-radius: 15px;
+  font-size: 10px;
+}
+
+.board-list {
+  min-height: 290px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+
+.board-list.drag-over {
+  background: var(--blue-soft);
+  border-radius: 9px;
+}
+
+.board-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  cursor: grab;
+}
+
+.board-card:active {
+  cursor: grabbing;
+}
+
+.board-card strong {
+  font-size: 11px;
+}
+
+.board-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.board-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.report-box,
+.result-panel,
+.diagnostic {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 15px;
+  margin: 12px 0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.report-box p {
+  margin: 5px 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.tool-buttons,
+.api-actions,
+.storage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.result-panel span {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 11px/1.7 ui-monospace,monospace;
+  margin: 10px 0 0;
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.text-card-grid,
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+
+.text-card,
+.teacher-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.text-card strong,
+.teacher-card strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.teacher-card {
+  margin-bottom: 15px;
+}
+
+.teacher-card span {
+  color: var(--muted);
+}
+
+.api-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+
+.api-status {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px;
+  display: grid;
+  gap: 7px;
+}
+
+.api-status span,
+.api-status small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.api-status strong {
+  font-size: 13px;
+}
+
+.api-output {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.api-row {
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.api-row p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.api-row button {
+  flex-shrink: 0;
+}
+
+.diagnostic {
+  color: var(--muted);
+}
+
+.storage-actions {
+  align-items: center;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 15px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 8px;
+  font: 700 11px Inter;
+  cursor: pointer;
+}
+
+.file-button input {
+  display: none;
+}
+
+.browser-info {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.browser-info p {
+  overflow-wrap: anywhere;
+}
+
+.test-list {
+  display: grid;
+  gap: 8px;
+}
+
+.test-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+.test-ok {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.test-error {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 20px;
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: #23365d;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .25s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Тёмное оформление */
+body.dark {
+  --bg: #151c2a;
+  --surface: #202a3b;
+  --text: #e8edf7;
+  --muted: #9aa9bf;
+  --line: #344158;
+  --blue-soft: #293b60;
+  --green-soft: #203d35;
+  --red-soft: #452b35;
+  --shadow: 0 8px 28px rgba(0,0,0,.12);
+}
+
+body.dark .board-card,
+body.dark .text-card,
+body.dark .teacher-card,
+body.dark .api-status,
+body.dark .report-box,
+body.dark .result-panel,
+body.dark .diagnostic {
+  background: #192334;
+}
+
+body.dark .board-list.drag-over {
+  background: #293b60;
+}
+
+/* Адаптация под планшеты */
+@media(max-width:1100px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+
+  .students-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* Адаптация под телефоны */
+@media(max-width:760px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .brand {
+    padding-bottom: 15px;
+  }
+
+  .navigation {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    margin-top: 15px;
+  }
+
+  .nav-button {
+    font-size: 10px;
+    padding: 10px;
+  }
+
+  .sidebar-bottom {
+    padding-top: 14px;
+  }
+
+  .main-content {
+    padding: 20px 14px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .topbar-right {
+    display: grid;
+    justify-items: end;
+    gap: 6px;
+  }
+
+  .welcome-panel {
+    padding: 23px;
+    display: block;
+  }
+
+  .welcome-side {
+    border-left: 0;
+    border-top: 1px solid rgba(255,255,255,.22);
+    padding: 15px 0 0;
+    margin-top: 18px;
+  }
+
+  .two-columns,
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .text-card-grid,
+  .teacher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .api-status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    gap: 9px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card strong {
+    font-size: 23px;
+  }
+}
+</style>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-name">ЭЛЕКТРОННЫЙ ЖУРНАЛ</div>
+        <div class="brand-subtitle">Система учёта успеваемости</div>
+      </div>
+
+      <nav class="navigation">
+        <button class="nav-button active" data-page="dashboard">Главная</button>
+        <button class="nav-button" data-page="students">Студенты</button>
+        <button class="nav-button" data-page="boards">Разделение по успеваемости</button>
+        <button class="nav-button" data-page="analytics">Аналитика и сроки</button>
+        <button class="nav-button" data-page="text-tools">Обработка текста</button>
+        <button class="nav-button" data-page="teachers">Преподаватели</button>
+        <button class="nav-button" data-page="api">Работа с API</button>
+        <button class="nav-button" data-page="storage">Сохранение данных</button>
+        <button class="nav-button" data-page="browser">Панель браузера</button>
+        <button class="nav-button" data-page="debug">Отладка и отчёт</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">Данные сохраняются в браузере автоматически.</div>
+        <button id="themeButton" class="theme-button">Переключить оформление</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">УЧЕБНАЯ ИНФОРМАЦИОННАЯ СИСТЕМА</div>
+          <h1 id="pageTitle">Главная</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="currentDate" class="date-label"></span>
+          <span id="saveState" class="save-state">Данные сохранены</span>
+        </div>
+      </header>
+
+      <!-- ГЛАВНАЯ -->
+      <section id="page-dashboard" class="page active">
+        <div class="welcome-panel">
+          <div>
+            <div class="eyebrow light">ЭЛЕКТРОННЫЙ ЖУРНАЛ</div>
+            <h2>Управление учебными результатами</h2>
+            <p>Добавляйте студентов, контролируйте оценки, отслеживайте сроки и работайте с серверными данными.</p>
+            <button class="primary-button" data-go="students">Перейти к студентам</button>
+          </div>
+          <div class="welcome-side">
+            <span class="welcome-side-label">Текущий средний балл</span>
+            <strong id="welcomeAverage">0</strong>
+            <span>из 100 баллов</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Всего студентов</span>
+            <strong id="statTotal">0</strong>
+            <small>В электронном журнале</small>
+          </article>
+          <article class="stat-card">
+            <span>Успешно сдали</span>
+            <strong id="statPassed">0</strong>
+            <small>Оценка от 50 баллов</small>
+          </article>
+          <article class="stat-card">
+            <span>Нужна пересдача</span>
+            <strong id="statFailed">0</strong>
+            <small>Оценка ниже 50 баллов</small>
+          </article>
+          <article class="stat-card">
+            <span>Средний балл</span>
+            <strong id="statAverage">0</strong>
+            <small>По всем студентам</small>
+          </article>
+        </div>
+
+        <div class="content-grid two-columns">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Последние записи</h3>
+                <p>Студенты, добавленные в журнал</p>
+              </div>
+              <button class="text-button" data-go="students">Все студенты</button>
+            </div>
+            <div id="recentStudents" class="recent-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Ближайшие сроки</h3>
+                <p>Контроль учебных заданий</p>
+              </div>
+              <button class="text-button" data-go="analytics">Все задания</button>
+            </div>
+            <div id="dashboardDeadlines" class="deadline-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- СТУДЕНТЫ -->
+      <section id="page-students" class="page">
+        <div class="content-grid students-layout">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3 id="studentFormTitle">Добавить студента</h3>
+                <p>Заполните данные новой записи</p>
+              </div>
+            </div>
+
+            <form id="studentForm" class="form-grid">
+              <input type="hidden" id="editStudentId">
+
+              <label>ФИО студента
+                <input id="studentName" type="text" placeholder="Например, Иванов Иван" required>
+              </label>
+
+              <label>Возраст
+                <input id="studentAge" type="number" min="15" max="100" value="18" required>
+              </label>
+
+              <label>Группа
+                <input id="studentGroup" type="text" placeholder="ИС-31" required>
+              </label>
+
+              <label>Электронная почта
+                <input id="studentEmail" type="email" placeholder="student@mail.com">
+              </label>
+
+              <label>Оценка (0–100)
+                <input id="studentGrade" type="number" min="0" max="100" value="75" required>
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit" id="studentSubmit">Добавить студента</button>
+                <button class="secondary-button" type="button" id="cancelEdit" hidden>Отмена</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Изменение оценок</h3>
+                <p>Назначить одну оценку одному или всем студентам</p>
+              </div>
+            </div>
+
+            <form id="gradeForm" class="form-grid">
+              <label>Студент
+                <select id="gradeStudent"></select>
+              </label>
+
+              <label>Новая оценка
+                <input id="newGrade" type="number" min="0" max="100" value="85" required>
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">Изменить выбранному</button>
+                <button class="secondary-button" type="button" id="gradeAllButton">Изменить всем</button>
+              </div>
+            </form>
+            <div id="gradeMessage" class="message"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading table-heading">
+            <div>
+              <h3>Список студентов</h3>
+              <p>Поиск, сортировка, фильтрация и управление записями</p>
+            </div>
+            <span id="studentCount" class="count-pill">0 записей</span>
+          </div>
+
+          <div class="toolbar">
+            <input id="studentSearch" type="search" placeholder="Поиск по имени, группе или почте">
+
+            <select id="gradeFilter">
+              <option value="all">Все оценки</option>
+              <option value="passed">Успешно сдали</option>
+              <option value="failed">Нужна пересдача</option>
+            </select>
+
+            <select id="sortStudents">
+              <option value="name">Сортировка: по имени</option>
+              <option value="gradeHigh">Сначала высокая оценка</option>
+              <option value="gradeLow">Сначала низкая оценка</option>
+              <option value="group">По группе</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Студент</th>
+                  <th>Группа</th>
+                  <th>Почта</th>
+                  <th>Оценка</th>
+                  <th>Результат</th>
+                  <th>Действия</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTable"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyStudents" class="empty-state" hidden>Студенты не найдены.</div>
+        </section>
+      </section>
+
+      <!-- РАЗДЕЛЕНИЕ ПО УСПЕВАЕМОСТИ -->
+      <section id="page-boards" class="page">
+        <div class="section-intro">
+          <h2>Перемещение карточек студентов</h2>
+          <p>Перетаскивайте карточки между колонками. Перемещается существующий элемент страницы.</p>
+        </div>
+
+        <div class="board-grid">
+          <section class="board-column">
+            <div class="board-title"><h3>Все студенты</h3><span id="boardAllCount">0</span></div>
+            <div id="boardAll" class="board-list" data-board="all"></div>
+          </section>
+
+          <section class="board-column">
+            <div class="board-title"><h3>Успешно сдали</h3><span id="boardPassedCount">0</span></div>
+            <div id="boardPassed" class="board-list" data-board="passed"></div>
+          </section>
+
+          <section class="board-column">
+            <div class="board-title"><h3>Требуется пересдача</h3><span id="boardFailedCount">0</span></div>
+            <div id="boardFailed" class="board-list" data-board="failed"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- АНАЛИТИКА -->
+      <section id="page-analytics" class="page">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Средний балл</span><strong id="analyticsAverage">0</strong><small>Округление до десятых</small></article>
+          <article class="stat-card"><span>Максимальная оценка</span><strong id="maxGrade">0</strong><small>Лучший результат</small></article>
+          <article class="stat-card"><span>Минимальная оценка</span><strong id="minGrade">0</strong><small>Самый низкий результат</small></article>
+          <article class="stat-card"><span>Успеваемость группы</span><strong id="successPercent">0%</strong><small>Доля сдавших</small></article>
+        </div>
+
+        <div class="content-grid two-columns">
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h3>Учебные задания</h3><p>Создание случайного задания и контроль сроков</p></div>
+              <button id="generateTask" class="primary-button">Создать задание</button>
+            </div>
+
+            <form id="taskForm" class="form-grid">
+              <label class="full-width">Название задания
+                <input id="taskName" type="text" placeholder="Например, Практическая работа № 5" required>
+              </label>
+              <label>Срок сдачи
+                <input id="taskDate" type="date" required>
+              </label>
+              <div class="form-actions">
+                <button class="secondary-button" type="submit">Добавить срок</button>
+              </div>
+            </form>
+
+            <div id="tasksList" class="deadline-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h3>Отчёт по успеваемости</h3><p>Автоматически сформированные результаты</p></div>
+              <button id="makeReport" class="secondary-button">Обновить отчёт</button>
+            </div>
+            <div id="analyticsReport" class="report-box"></div>
+            <button id="downloadReport" class="primary-button">Скачать отчёт .txt</button>
+          </section>
+        </div>
+      </section>
+
+      <!-- ОБРАБОТКА ТЕКСТА -->
+      <section id="page-text-tools" class="page">
+        <div class="section-intro">
+          <h2>Модуль обработки текста</h2>
+          <p>Проверка и преобразование строковых данных студентов.</p>
+        </div>
+
+        <section class="panel">
+          <label class="full-width">Введите текст для обработки
+            <textarea id="textInput" rows="4" placeholder="  иВаНов   иВаН  "></textarea>
+          </label>
+
+          <div class="tool-buttons">
+            <button class="secondary-button" data-text-action="trim">Убрать лишние пробелы</button>
+            <button class="secondary-button" data-text-action="name">Исправить регистр имени</button>
+            <button class="secondary-button" data-text-action="upper">В верхний регистр</button>
+            <button class="secondary-button" data-text-action="lower">В нижний регистр</button>
+            <button class="secondary-button" data-text-action="split">Разделить на слова</button>
+            <button class="secondary-button" data-text-action="replace">Заменить пробелы на дефис</button>
+          </div>
+
+          <div class="result-panel">
+            <span>Результат обработки</span>
+            <pre id="textResult">Здесь появится результат.</pre>
+          </div>
+
+          <div class="content-grid two-columns">
+            <div>
+              <h3>Проверка строки</h3>
+              <p id="stringChecks" class="muted">Начало, окончание и поиск без учёта регистра.</p>
+            </div>
+            <div>
+              <h3>Проверка электронной почты</h3>
+              <p id="emailCheck" class="muted">Введите почту в поле ниже.</p>
+              <input id="emailTest" type="text" placeholder="student@mail.com">
+              <button id="checkEmail" class="secondary-button">Проверить почту</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Текстовые карточки студентов</h3><p>Формирование краткой карточки из данных объекта</p></div>
+            <button id="buildTextCards" class="secondary-button">Сформировать карточки</button>
+          </div>
+          <div id="textCards" class="text-card-grid"></div>
+        </section>
+      </section>
+
+      <!-- ПРЕПОДАВАТЕЛИ -->
+      <section id="page-teachers" class="page">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Преподаватели</h3><p>Назначение оценок через методы объекта преподавателя</p></div>
+          </div>
+
+          <div id="teachersList" class="teacher-grid"></div>
+
+          <form id="teacherGradeForm" class="form-grid">
+            <label>Преподаватель<select id="teacherSelect"></select></label>
+            <label>Студент<select id="teacherStudentSelect"></select></label>
+            <label>Оценка<input id="teacherGrade" type="number" min="0" max="100" value="90"></label>
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Назначить оценку</button>
+            </div>
+          </form>
+          <div id="teacherMessage" class="message"></div>
+        </section>
+      </section>
+
+      <!-- API -->
+      <section id="page-api" class="page">
+        <div class="section-intro">
+          <h2>Центр управления серверными данными</h2>
+          <p>Тестовый сервис JSONPlaceholder. Изменения на сервере имитируются, поэтому журнал также обновляет локальные данные.</p>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Загрузка через Promise</h3><p>Три источника загружаются параллельно</p></div>
+            <button id="loadPromiseData" class="primary-button">Загрузить все источники</button>
+          </div>
+
+          <div class="api-status-grid">
+            <div class="api-status"><span>Пользователи</span><strong id="usersStatus">Не загружено</strong><small id="usersCount">—</small></div>
+            <div class="api-status"><span>Публикации</span><strong id="postsStatus">Не загружено</strong><small id="postsCount">—</small></div>
+            <div class="api-status"><span>Задачи</span><strong id="todosStatus">Не загружено</strong><small id="todosCount">—</small></div>
+          </div>
+          <div id="promiseResults" class="api-output"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Загрузка студентов через fetch()</h3><p>Выберите количество записей, откройте подробности или отмените запрос</p></div>
+          </div>
+
+          <div class="toolbar">
+            <select id="fetchLimit">
+              <option value="5">5 записей</option>
+              <option value="10" selected>10 записей</option>
+              <option value="20">20 записей</option>
+              <option value="50">50 записей</option>
+            </select>
+            <button id="fetchLoad" class="primary-button">Загрузить студентов</button>
+            <button id="fetchCancel" class="secondary-button">Отменить загрузку</button>
+          </div>
+
+          <div id="fetchStudents" class="api-output"></div>
+
+          <div class="api-actions">
+            <button id="fetchPost" class="secondary-button">Отправить тестовую запись</button>
+            <button id="fetchPut" class="secondary-button">Изменить тестовую запись</button>
+            <button id="fetchDelete" class="danger-button">Удалить тестовую запись</button>
+          </div>
+          <div id="fetchDiagnostic" class="diagnostic">Ожидание запроса.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Диагностика XMLHttpRequest</h3><p>Загрузка данных и отображение HTTP-статуса и времени ответа</p></div>
+            <button id="xhrLoad" class="primary-button">Загрузить через XHR</button>
+          </div>
+          <div id="xhrDiagnostic" class="diagnostic">Запрос ещё не выполнялся.</div>
+          <div id="xhrResults" class="api-output"></div>
+        </section>
+      </section>
+
+      <!-- JSON И СОХРАНЕНИЕ -->
+      <section id="page-storage" class="page">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Сохранение и восстановление</h3><p>Данные автоматически сохраняются в localStorage</p></div>
+            <span class="count-pill" id="storageCount">0 студентов</span>
+          </div>
+
+          <div class="storage-actions">
+            <button id="saveJson" class="primary-button">Сохранить журнал</button>
+            <button id="exportJson" class="secondary-button">Экспортировать .json</button>
+            <label class="file-button">Импортировать .json
+              <input id="importJson" type="file" accept=".json,application/json">
+            </label>
+            <button id="restoreDemo" class="secondary-button">Восстановить пример</button>
+          </div>
+
+          <div class="result-panel">
+            <span>Предпросмотр JSON</span>
+            <pre id="jsonPreview"></pre>
+          </div>
+          <div id="storageMessage" class="message"></div>
+        </section>
+      </section>
+
+      <!-- BOM -->
+      <section id="page-browser" class="page">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Размер окна</span><strong id="windowSize">—</strong><small>Ширина × высота</small></article>
+          <article class="stat-card"><span>Размер экрана</span><strong id="screenSize">—</strong><small>Ширина × высота</small></article>
+          <article class="stat-card"><span>Время в журнале</span><strong id="visitTime">00:00</strong><small>С начала посещения</small></article>
+          <article class="stat-card"><span>Обратный отсчёт</span><strong id="countdown">05:00</strong><small>До завершения сессии</small></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Информация о браузере</h3><p>Данные объекта navigator и текущего окна</p></div>
+            <button id="refreshBrowser" class="secondary-button">Обновить сведения</button>
+          </div>
+
+          <div class="browser-info">
+            <p><b>Адрес страницы:</b> <span id="pageUrl"></span></p>
+            <p><b>Браузер:</b> <span id="browserName"></span></p>
+            <p><b>Язык:</b> <span id="browserLanguage"></span></p>
+            <p><b>Платформа:</b> <span id="browserPlatform"></span></p>
+            <p><b>Состояние сети:</b> <span id="networkState"></span></p>
+          </div>
+
+          <div class="toolbar">
+            <button id="startCountdown" class="primary-button">Запустить отсчёт на 5 минут</button>
+            <button id="stopCountdown" class="secondary-button">Остановить отсчёт</button>
+            <button id="notifyLater" class="secondary-button">Уведомление через 3 секунды</button>
+            <button id="safeReload" class="danger-button">Перезагрузить страницу</button>
+          </div>
+          <div id="browserMessage" class="message"></div>
+        </section>
+      </section>
+
+      <!-- ОТЛАДКА -->
+      <section id="page-debug" class="page">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Проверка состояния журнала</h3><p>Набор автоматических проверок основных функций</p></div>
+            <button id="runTests" class="primary-button">Запустить проверку</button>
+          </div>
+          <div id="testResults" class="test-list">
+            <p class="muted">Нажмите «Запустить проверку», чтобы выполнить тесты.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h3>Отчёт об исправлениях и проверках</h3><p>Краткое описание реализованных механизмов</p></div>
+            <button id="downloadDebugReport" class="secondary-button">Скачать отчёт</button>
+          </div>
+          <div id="debugReport" class="report-box"></div>
+        </section>
+      </section>
+
+      <footer class="footer">Электронный журнал успеваемости · Учебный проект JavaScript</footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script8.js"></script>
+</body>
+</html>

@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программное обеспечение | Портфолио</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* ШАПКА */
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #4169d8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.main-navigation {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.main-navigation a {
+    font-size: 14px;
+    color: #45536c;
+    transition: 0.3s;
+}
+
+.main-navigation a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #667085;
+    font-size: 14px;
+}
+
+/* ГЛАВНЫЙ БЛОК */
+
+.hero {
+    padding: 75px 0;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 18px 0;
+    color: #17243b;
+}
+
+.hero p {
+    color: #667085;
+    font-size: 17px;
+    max-width: 750px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* РАЗДЕЛЫ */
+
+.content-section {
+    padding: 35px 0;
+}
+
+.section-title {
+    font-size: 30px;
+    color: #17243b;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.section-description {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e9ecf3;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px #17243b12;
+    border-color: #d5def5;
+}
+
+.card h3 {
+    color: #17243b;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+    color: #53617a;
+}
+
+.card li {
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.card li::marker {
+    color: #4169d8;
+}
+
+.content-section > p {
+    color: #667085;
+    margin-bottom: 20px;
+}
+
+.content-section h3 {
+    color: #17243b;
+    font-size: 20px;
+    margin: 25px 0 15px;
+}
+
+/* ТАБЛИЦЫ */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e9ecf3;
+    color: #53617a;
+}
+
+tr:hover td {
+    background: #f3f6ff;
+}
+
+/* ССЫЛКИ */
+
+.card a {
+    color: #4169d8;
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: #304fae;
+}
+
+/* СХЕМЫ */
+
+.schema {
+    background: #f3f6ff;
+    border: 1px solid #e0e7fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.schema div {
+    background: white;
+    padding: 14px;
+    margin: 10px auto;
+    border-radius: 10px;
+    max-width: 650px;
+    border: 1px solid #e1e7f3;
+    color: #17243b;
+    font-weight: bold;
+}
+
+.schema div:first-child {
+    background: #4169d8;
+    color: white;
+    border-color: #4169d8;
+}
+
+/* ПЕРЕХОДЫ */
+
+.page-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.page-button {
+    background: #4169d8;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.page-button:hover {
+    background: #304fae;
+    transform: translateY(-3px);
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.footer-note {
+    color: #aab3c4;
+}
+
+/* КНОПКА МЕНЮ */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px #4169d855;
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #294eb5;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -10px 0 35px #17243b20;
+    transition: right 0.35s ease;
+}
+
+.menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecf3;
+    padding-bottom: 18px;
+}
+
+.panel-heading h2 {
+    color: #4169d8;
+    font-size: 23px;
+}
+
+.close-menu {
+    font-size: 30px;
+    cursor: pointer;
+    color: #17243b;
+}
+
+.panel-description {
+    color: #8992a3;
+    font-size: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ПОДРАЗДЕЛЫ В МЕНЮ */
+
+.panel-group {
+    margin-bottom: 22px;
+}
+
+.panel-group h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #17243b;
+}
+
+.panel-group a {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.panel-group a:hover {
+    background: #edf1ff;
+    color: #4169d8;
+    padding-left: 18px;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 850px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .main-navigation {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .page-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-button {
+        text-align: center;
+    }
+
+    .menu-icon {
+        right: 18px;
+        width: 52px;
+        height: 52px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ МЕНЮ -->
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<!-- БОКОВАЯ ПАНЕЛЬ -->
+
+<aside class="side-panel">
+
+    <div class="panel-heading">
+        <h2>Мои разделы</h2>
+        <label for="menu-toggle" class="close-menu">×</label>
+    </div>
+
+    <p class="panel-description">НАВИГАЦИЯ ПО ПОРТФОЛИО</p>
+
+    <div class="panel-group">
+        <a href="основы it.html" target="_blank"><h3>01. Основы IT</h3></a>
+        <a href="27.10.html"target="_blank">Техника безопасности</a>
+        <a href="28.10.html"target="_blank">Диагностика и обслуживание ПК</a>
+        <a href="02.11.html"target="_blank">Операционные системы</a>
+        <a href="03.11.html"target="_blank">Программное обеспечение</a>
+        <a href="04.11.html"target="_blank">Информационная безопасность</a>
+        <a href="05.11.html"target="_blank">Диагностика компьютера</a>
+
+    </div>
+
+     <div class="panel-group">
+      <a href="figma.html" target="_blank"> <h3>02. Figma</h3></a>
+        <a href="https://www.figma.com/proto/OWILa0JiCRt6Q0PGHw4MfH/Untitled?node-id=1-2&p=f&t=yq1GYcPKTLefaDts-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank">Приют для животных</a>
+        <a href="https://www.figma.com/proto/5DxLpF1rvUGk0SHa8kyNQm/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B0%D0%B3%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%BE?node-id=1-4&starting-point-node-id=1%3A4&t=TS1jW0F9cPwpt5KJ-1" target="_blank">Туристическое агентство</a>
+        <a href="https://www.figma.com/proto/QJgup3afyhsXkHGqMxpazu/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0?node-id=1-2&starting-point-node-id=1%3A2&t=TLKRxtyviqux7UsX-1" target="_blank">Электронная библиотека</a>
+    </div>
+
+
+
+
+    <div class="panel-group">
+        <a href="javascript.html"target="_blank"> <h3>03. JavaScript</h3> </a>
+        <a href="index.html #student-card"target="_blank">Карточка студента</a>
+        <a href="index4.html #calculator"target="_blank">Система оценки успеваемости</a>
+        <a href="index6.html #journal"target="_blank">Электронный журнал</a>
+        <a href="index7.html #arrays"target="_blank">Работа с массивами</a>
+        <a href="index8.html #objects"target="_blank">Работа с объектами</a>
+    </div>
+
+    <div class="panel-group">
+        <a href="uxui.html"target="_blank"> <h3>04. UX/UI-дизайн</h3></a>
+    </div>
+
+    <div class="panel-group">
+      <a href="html css.html"target="_blank"><h3>05. HTML и CSS</h3></a>
+           </div>
+
+    <div class="panel-group">
+        <a href="базаданных.html"target="_blank"><h3>06. Базы данных</h3></a>
+           </div>
+</aside>
+
+<label for="menu-toggle" class="panel-overlay"></label>
+
+<!-- ШАПКА -->
+
+<header>
+    <div class="container header-content">
+        <div class="logo">PERSONAL PORTFOLIO</div>
+
+        <nav class="main-navigation">
+            <a href="главная портфолио.html" target="_blank">Портфолио</a>
+            <a href="04.11.html">Следующий раздел</a>
+        </nav>
+
+        <div class="header-text">Портфолио · 2026</div>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- ВСТУПЛЕНИЕ -->
+
+<section class="hero">
+    <div class="subtitle">РАЗДЕЛ 04 · ОСНОВЫ IT</div>
+    <h1>ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ</h1>
+    <p>
+        Результаты практических заданий по изучению антивирусных программ,
+        офисных приложений, мультимедиа, резервного копирования
+        и комплексной настройки программного обеспечения.
+    </p>
+    <div class="hero-line"></div>
+</section>
+
+<!-- ЗАДАНИЕ 1 -->
+
+<section class="content-section">
+    <h2 class="section-title">1. Сравнительная характеристика основных функций антивирусных программ</h2>
+
+    <p class="section-description">
+        Антивирусные программы предназначены для обнаружения,
+        блокировки и удаления вредоносного программного обеспечения.
+        Они помогают защитить компьютер и личные данные пользователя.
+    </p>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Функция</th>
+                    <th>Назначение</th>
+                    <th>Значение для безопасности</th>
+                </tr>
+                <tr>
+                    <td>Сканирование</td>
+                    <td>Проверка файлов, папок и накопителей.</td>
+                    <td>Помогает обнаружить вредоносные объекты.</td>
+                </tr>
+                <tr>
+                    <td>Защита в реальном времени</td>
+                    <td>Постоянный контроль действий программ и файлов.</td>
+                    <td>Предотвращает запуск опасных объектов.</td>
+                </tr>
+                <tr>
+                    <td>Карантин</td>
+                    <td>Изоляция подозрительных файлов.</td>
+                    <td>Не позволяет опасным файлам взаимодействовать с системой.</td>
+                </tr>
+                <tr>
+                    <td>Веб-защита</td>
+                    <td>Проверка сайтов и загружаемых файлов.</td>
+                    <td>Снижает риск заражения через интернет.</td>
+                </tr>
+                <tr>
+                    <td>Обновление баз</td>
+                    <td>Получение сведений о новых угрозах.</td>
+                    <td>Помогает обнаруживать современные вирусы.</td>
+                </tr>
+                <tr>
+                    <td>Защита от фишинга</td>
+                    <td>Обнаружение поддельных сайтов и опасных ссылок.</td>
+                    <td>Помогает защитить пароли и личную информацию.</td>
+                </tr>
+                <tr>
+                    <td>Брандмауэр</td>
+                    <td>Контроль сетевых подключений.</td>
+                    <td>Ограничивает нежелательный сетевой доступ.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 2 -->
+
+<section class="content-section">
+    <h2 class="section-title">2. Последовательность действий при восстановлении некорректно работающего приложения</h2>
+
+    <p class="section-description">
+        Если приложение зависает, не запускается или выдаёт ошибки,
+        необходимо определить причину неисправности и выполнить восстановление.
+    </p>
+
+    <div class="card">
+        <ol>
+            <li>Закрыть приложение и попробовать запустить его повторно.</li>
+            <li>Перезагрузить компьютер.</li>
+            <li>Проверить наличие обновлений приложения.</li>
+            <li>Убедиться, что на диске достаточно свободного места.</li>
+            <li>Открыть настройки операционной системы.</li>
+            <li>Перейти в раздел «Приложения».</li>
+            <li>Найти неисправную программу.</li>
+            <li>Выбрать функцию «Исправить» или «Восстановить», если она доступна.</li>
+            <li>Проверить работу программы.</li>
+            <li>Если проблема не устранена, переустановить приложение из официального источника.</li>
+            <li>После установки проверить запуск и основные функции программы.</li>
+        </ol>
+    </div>
+
+    <h3>Схема восстановления приложения</h3>
+
+    <div class="schema">
+        <div>Обнаружение ошибки приложения</div>
+        <div>Проверка причины неисправности</div>
+        <div>Перезапуск и обновление программы</div>
+        <div>Использование функции восстановления</div>
+        <div>Повторная установка при необходимости</div>
+        <div>Проверка работоспособности</div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 3 -->
+
+<section class="content-section">
+    <h2 class="section-title">3. Таблица типичных ошибок установки операционной системы и прикладных программ</h2>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Тип ошибки</th>
+                    <th>Возможная причина</th>
+                    <th>Способ решения</th>
+                </tr>
+                <tr>
+                    <td>Недостаточно места на диске</td>
+                    <td>На накопителе мало свободной памяти.</td>
+                    <td>Освободить место или выбрать другой накопитель.</td>
+                </tr>
+                <tr>
+                    <td>Несовместимость оборудования</td>
+                    <td>Компьютер не соответствует системным требованиям.</td>
+                    <td>Проверить характеристики устройства.</td>
+                </tr>
+                <tr>
+                    <td>Повреждённый установочный файл</td>
+                    <td>Файл загрузился не полностью.</td>
+                    <td>Загрузить установщик повторно с официального сайта.</td>
+                </tr>
+                <tr>
+                    <td>Отсутствие прав доступа</td>
+                    <td>Пользователь не имеет разрешения на установку.</td>
+                    <td>Обратиться к администратору компьютера.</td>
+                </tr>
+                <tr>
+                    <td>Ошибка драйвера</td>
+                    <td>Отсутствует или неправильно работает драйвер.</td>
+                    <td>Установить подходящую версию драйвера.</td>
+                </tr>
+                <tr>
+                    <td>Ошибка подключения к интернету</td>
+                    <td>Нестабильное сетевое соединение.</td>
+                    <td>Проверить подключение и повторить загрузку.</td>
+                </tr>
+                <tr>
+                    <td>Ошибка раздела диска</td>
+                    <td>Неподходящая структура разделов или файловая система.</td>
+                    <td>Проверить разметку накопителя и требования установщика.</td>
+                </tr>
+                <tr>
+                    <td>Ошибка обновления</td>
+                    <td>Сбой загрузки или установки компонентов.</td>
+                    <td>Перезагрузить компьютер и повторить обновление.</td>
+                </tr>
+                <tr>
+                    <td>Конфликт программ</td>
+                    <td>Другая программа мешает установке.</td>
+                    <td>Закрыть ненужные приложения и повторить установку.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 4 -->
+
+<section class="content-section">
+    <h2 class="section-title">4. Алгоритм подготовки операционной системы к установке офисного пакета</h2>
+
+    <p class="section-description">
+        Перед установкой Microsoft Office или другого офисного пакета
+        необходимо проверить готовность операционной системы.
+    </p>
+
+    <div class="card">
+        <ol>
+            <li>Проверить версию и разрядность операционной системы.</li>
+            <li>Проверить системные требования офисного пакета.</li>
+            <li>Убедиться в наличии свободного места на диске.</li>
+            <li>Проверить подключение к интернету.</li>
+            <li>Установить доступные обновления ОС.</li>
+            <li>Проверить правильность даты и времени.</li>
+            <li>Закрыть ненужные приложения.</li>
+            <li>Подготовить учётную запись с необходимыми правами.</li>
+            <li>Загрузить установщик с официального сайта разработчика.</li>
+            <li>После подготовки перейти к установке офисного пакета.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 5 -->
+
+<section class="content-section">
+    <h2 class="section-title">5. Сравнительная характеристика программ для работы с PDF-документами</h2>
+
+    <p class="section-description">
+        PDF-программы используются для просмотра, создания,
+        редактирования, подписания и печати электронных документов.
+    </p>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Программа</th>
+                    <th>Основные возможности</th>
+                    <th>Преимущества</th>
+                    <th>Особенности</th>
+                </tr>
+                <tr>
+                    <td>Adobe Acrobat Reader</td>
+                    <td>Просмотр, печать, комментарии и заполнение форм.</td>
+                    <td>Широкая поддержка PDF-документов.</td>
+                    <td>Расширенное редактирование доступно в платной версии.</td>
+                </tr>
+                <tr>
+                    <td>Foxit PDF Reader</td>
+                    <td>Просмотр, заметки и комментарии.</td>
+                    <td>Удобный интерфейс и быстрая работа.</td>
+                    <td>Некоторые функции платные.</td>
+                </tr>
+                <tr>
+                    <td>SumatraPDF</td>
+                    <td>Просмотр PDF и других форматов документов.</td>
+                    <td>Небольшой размер и простота.</td>
+                    <td>Ограниченные возможности редактирования.</td>
+                </tr>
+                <tr>
+                    <td>PDF-XChange Editor</td>
+                    <td>Просмотр, редактирование и добавление заметок.</td>
+                    <td>Большой набор инструментов.</td>
+                    <td>Часть функций доступна платно.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Edge</td>
+                    <td>Открытие, просмотр и печать PDF.</td>
+                    <td>Не требует отдельной установки в Windows.</td>
+                    <td>Не предназначен для полноценного редактирования.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 6 -->
+
+<section class="content-section">
+    <h2 class="section-title">6. Сравнительная характеристика современных программ для видеоконференций</h2>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Программа</th>
+                    <th>Основные возможности</th>
+                    <th>Преимущества</th>
+                    <th>Особенности</th>
+                </tr>
+                <tr>
+                    <td>Zoom</td>
+                    <td>Видеозвонки, демонстрация экрана, групповые встречи и запись.</td>
+                    <td>Удобен для онлайн-обучения и конференций.</td>
+                    <td>Возможности зависят от тарифного плана.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Teams</td>
+                    <td>Видеоконференции, чаты и совместная работа с документами.</td>
+                    <td>Объединяет общение и рабочие инструменты.</td>
+                    <td>Интегрируется с Microsoft 365.</td>
+                </tr>
+                <tr>
+                    <td>Google Meet</td>
+                    <td>Видеовстречи, демонстрация экрана и субтитры.</td>
+                    <td>Можно использовать через браузер.</td>
+                    <td>Интегрируется с сервисами Google.</td>
+                </tr>
+                <tr>
+                    <td>Discord</td>
+                    <td>Голосовые и видеозвонки, демонстрация экрана.</td>
+                    <td>Удобен для общения и учебных сообществ.</td>
+                    <td>Имеет серверы и тематические каналы.</td>
+                </tr>
+                <tr>
+                    <td>Jitsi Meet</td>
+                    <td>Видеоконференции и демонстрация экрана.</td>
+                    <td>Можно проводить встречи через браузер.</td>
+                    <td>Доступен вариант с открытым исходным кодом.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 7 -->
+
+<section class="content-section">
+    <h2 class="section-title">7. Перечень современных программ для работы с аудио и видео</h2>
+
+    <h3>Программы для работы с аудио</h3>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Программа</th>
+                    <th>Назначение</th>
+                    <th>Возможности</th>
+                </tr>
+                <tr>
+                    <td>Audacity</td>
+                    <td>Запись и редактирование звука.</td>
+                    <td>Обрезка, обработка и улучшение аудиозаписей.</td>
+                </tr>
+                <tr>
+                    <td>Adobe Audition</td>
+                    <td>Профессиональная обработка звука.</td>
+                    <td>Монтаж, сведение и очистка аудио.</td>
+                </tr>
+                <tr>
+                    <td>VLC Media Player</td>
+                    <td>Воспроизведение аудио.</td>
+                    <td>Поддержка большого количества форматов.</td>
+                </tr>
+                <tr>
+                    <td>Ocenaudio</td>
+                    <td>Редактирование аудиофайлов.</td>
+                    <td>Простой интерфейс и обработка звука.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <h3>Программы для работы с видео</h3>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Программа</th>
+                    <th>Назначение</th>
+                    <th>Возможности</th>
+                </tr>
+                <tr>
+                    <td>DaVinci Resolve</td>
+                    <td>Монтаж видео.</td>
+                    <td>Цветокоррекция, монтаж и обработка звука.</td>
+                </tr>
+                <tr>
+                    <td>Adobe Premiere Pro</td>
+                    <td>Профессиональный видеомонтаж.</td>
+                    <td>Монтаж, эффекты и работа с видео.</td>
+                </tr>
+                <tr>
+                    <td>CapCut</td>
+                    <td>Редактирование видеороликов.</td>
+                    <td>Обрезка, переходы, текст и эффекты.</td>
+                </tr>
+                <tr>
+                    <td>OBS Studio</td>
+                    <td>Запись экрана и трансляции.</td>
+                    <td>Захват экрана, запись и трансляции.</td>
+                </tr>
+                <tr>
+                    <td>Shotcut</td>
+                    <td>Видеомонтаж.</td>
+                    <td>Обрезка, переходы и обработка видео.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 8 -->
+
+<section class="content-section">
+    <h2 class="section-title">8. Перечень современных программ для резервного копирования данных</h2>
+
+    <p class="section-description">
+        Программы резервного копирования создают дополнительные копии
+        файлов, папок и всей системы. Они помогают восстановить данные
+        после случайного удаления или сбоя оборудования.
+    </p>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Программа</th>
+                    <th>Назначение</th>
+                    <th>Основные возможности</th>
+                </tr>
+                <tr>
+                    <td>История файлов Windows</td>
+                    <td>Резервное копирование личных файлов.</td>
+                    <td>Автоматическое сохранение копий документов и других файлов.</td>
+                </tr>
+                <tr>
+                    <td>OneDrive</td>
+                    <td>Облачное хранение данных.</td>
+                    <td>Синхронизация файлов между устройствами.</td>
+                </tr>
+                <tr>
+                    <td>Google Drive</td>
+                    <td>Хранение и резервное копирование файлов в облаке.</td>
+                    <td>Доступ к документам через интернет.</td>
+                </tr>
+                <tr>
+                    <td>Acronis Cyber Protect Home Office</td>
+                    <td>Комплексное резервное копирование.</td>
+                    <td>Создание копий файлов и системы.</td>
+                </tr>
+                <tr>
+                    <td>Macrium Reflect</td>
+                    <td>Создание образов дисков.</td>
+                    <td>Резервирование и восстановление системы.</td>
+                </tr>
+                <tr>
+                    <td>Veeam Agent</td>
+                    <td>Резервное копирование компьютера.</td>
+                    <td>Создание копий файлов и системных данных.</td>
+                </tr>
+                <tr>
+                    <td>Duplicati</td>
+                    <td>Резервное копирование файлов.</td>
+                    <td>Поддерживает локальное и облачное хранение.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Основные правила резервного копирования</h3>
+        <ol>
+            <li>Регулярно создавать копии важных файлов.</li>
+            <li>Хранить копии отдельно от основного компьютера.</li>
+            <li>Использовать внешние накопители или облачные сервисы.</li>
+            <li>Проверять возможность восстановления данных.</li>
+            <li>Защищать резервные копии паролем, если это необходимо.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 9 -->
+
+<section class="content-section">
+    <h2 class="section-title">9. Последовательность комплексной установки, настройки и проверки Microsoft Office и современных прикладных программ</h2>
+
+    <p class="section-description">
+        Комплексная установка программ включает подготовку компьютера,
+        установку приложений, их настройку и проверку работоспособности.
+    </p>
+
+    <div class="card">
+        <h3>Этап 1. Подготовка компьютера</h3>
+        <ol>
+            <li>Проверить характеристики компьютера.</li>
+            <li>Убедиться, что операционная система работает правильно.</li>
+            <li>Проверить свободное место на диске.</li>
+            <li>Установить необходимые обновления ОС.</li>
+            <li>Проверить подключение к интернету.</li>
+        </ol>
+
+        <h3>Этап 2. Установка Microsoft Office</h3>
+        <ol>
+            <li>Открыть официальный сайт Microsoft.</li>
+            <li>Войти в учётную запись Microsoft или учебную учётную запись организации.</li>
+            <li>Выбрать доступный офисный пакет.</li>
+            <li>Загрузить установщик.</li>
+            <li>Запустить установку и дождаться её завершения.</li>
+            <li>Открыть Word, Excel и PowerPoint.</li>
+            <li>При необходимости выполнить активацию с помощью действующей лицензии.</li>
+        </ol>
+
+        <h3>Этап 3. Установка дополнительных программ</h3>
+        <ol>
+            <li>Установить PDF-программу.</li>
+            <li>Установить антивирусную программу, если она необходима.</li>
+            <li>Установить мультимедийные приложения.</li>
+            <li>Установить программы для видеоконференций.</li>
+            <li>Установить программу резервного копирования.</li>
+        </ol>
+
+        <h3>Этап 4. Настройка программ</h3>
+        <ol>
+            <li>Выбрать язык интерфейса.</li>
+            <li>Настроить параметры сохранения документов.</li>
+            <li>Проверить обновления приложений.</li>
+            <li>Настроить параметры безопасности.</li>
+            <li>При необходимости настроить синхронизацию файлов.</li>
+        </ol>
+
+        <h3>Этап 5. Проверка работоспособности</h3>
+        <ol>
+            <li>Создать тестовый документ в Word.</li>
+            <li>Создать таблицу в Excel.</li>
+            <li>Создать презентацию в PowerPoint.</li>
+            <li>Открыть PDF-документ.</li>
+            <li>Проверить воспроизведение аудио и видео.</li>
+            <li>Проверить работу видеоконференций.</li>
+            <li>Проверить работу антивирусной защиты.</li>
+            <li>Убедиться, что резервное копирование выполняется корректно.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 10 -->
+
+<section class="content-section">
+    <h2 class="section-title">10. Схема основных способов защиты персонального компьютера от вредоносного программного обеспечения</h2>
+
+    <p class="section-description">
+        Для защиты компьютера необходимо использовать несколько
+        способов безопасности одновременно. Это помогает снизить
+        вероятность заражения и потери информации.
+    </p>
+
+    <div class="schema">
+        <div>ЗАЩИТА ПЕРСОНАЛЬНОГО КОМПЬЮТЕРА</div>
+        <div>Антивирусная защита</div>
+        <div>Регулярное обновление операционной системы</div>
+        <div>Использование брандмауэра</div>
+        <div>Сложные и уникальные пароли</div>
+        <div>Резервное копирование данных</div>
+        <div>Проверка загружаемых файлов</div>
+        <div>Использование официальных источников программ</div>
+        <div>Осторожность при открытии ссылок и вложений</div>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 11 -->
+
+<section class="content-section">
+    <h2 class="section-title">11. Сравнительный анализ двух антивирусных программ</h2>
+
+    <p class="section-description">
+        Для сравнения выбраны Microsoft Defender и ESET NOD32.
+        Обе программы предназначены для защиты компьютера,
+        но отличаются способом распространения и набором функций.
+    </p>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Критерий</th>
+                    <th>Microsoft Defender</th>
+                    <th>ESET NOD32</th>
+                </tr>
+                <tr>
+                    <td>Разработчик</td>
+                    <td>Microsoft</td>
+                    <td>ESET</td>
+                </tr>
+                <tr>
+                    <td>Стоимость</td>
+                    <td>Встроенная защита Windows.</td>
+                    <td>Платная лицензия.</td>
+                </tr>
+                <tr>
+                    <td>Защита в реальном времени</td>
+                    <td>Есть.</td>
+                    <td>Есть.</td>
+                </tr>
+                <tr>
+                    <td>Проверка файлов</td>
+                    <td>Есть.</td>
+                    <td>Есть.</td>
+                </tr>
+                <tr>
+                    <td>Защита от вредоносных программ</td>
+                    <td>Есть.</td>
+                    <td>Есть.</td>
+                </tr>
+                <tr>
+                    <td>Защита от фишинга</td>
+                    <td>Поддерживается средствами защиты Windows и браузера.</td>
+                    <td>Поддерживается.</td>
+                </tr>
+                <tr>
+                    <td>Автоматическое обновление</td>
+                    <td>Через механизмы обновления Windows.</td>
+                    <td>Через систему обновлений ESET.</td>
+                </tr>
+                <tr>
+                    <td>Удобство использования</td>
+                    <td>Не требует отдельной установки.</td>
+                    <td>Имеет собственный интерфейс управления.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Вывод</h3>
+        <p>
+            Microsoft Defender подходит для пользователей Windows,
+            которым нужна встроенная антивирусная защита без отдельной установки.
+            ESET NOD32 предлагает собственный набор инструментов безопасности
+            и может быть выбран пользователями, которым нужны дополнительные
+            возможности защиты. Выбор зависит от требований пользователя
+            и используемой версии программы.
+        </p>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 12 -->
+
+<section class="content-section">
+    <h2 class="section-title">12. Алгоритм установки антивирусной программы и проверки корректности её запуска</h2>
+
+    <div class="card">
+        <h3>Установка антивирусной программы</h3>
+        <ol>
+            <li>Проверить характеристики компьютера и версию ОС.</li>
+            <li>Выбрать подходящую антивирусную программу.</li>
+            <li>Перейти на официальный сайт разработчика.</li>
+            <li>Выбрать подходящую версию программы.</li>
+            <li>Загрузить установочный файл.</li>
+            <li>Запустить установщик.</li>
+            <li>Ознакомиться с условиями использования.</li>
+            <li>Выполнить установку по инструкциям программы.</li>
+            <li>Перезагрузить компьютер, если этого требует установщик.</li>
+        </ol>
+
+        <h3>Проверка корректности запуска</h3>
+        <ol>
+            <li>Открыть установленную антивирусную программу.</li>
+            <li>Убедиться, что программа запускается без ошибок.</li>
+            <li>Проверить состояние защиты в реальном времени.</li>
+            <li>Проверить дату обновления антивирусных баз.</li>
+            <li>Запустить обычную проверку компьютера.</li>
+            <li>Убедиться, что результаты проверки отображаются правильно.</li>
+            <li>Проверить наличие уведомлений и ошибок.</li>
+            <li>Убедиться, что антивирусная защита включена.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 13 -->
+
+<section class="content-section">
+    <h2 class="section-title">13. Основные параметры настройки антивирусной программы</h2>
+
+    <p class="section-description">
+        После установки антивируса необходимо настроить его основные
+        параметры. Это позволяет обеспечить постоянную защиту компьютера
+        и своевременно обнаруживать угрозы.
+    </p>
+
+    <div class="card">
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Назначение</th>
+                    <th>Рекомендация</th>
+                </tr>
+                <tr>
+                    <td>Защита в реальном времени</td>
+                    <td>Проверка файлов и программ во время работы.</td>
+                    <td>Держать включённой.</td>
+                </tr>
+                <tr>
+                    <td>Автоматическое обновление</td>
+                    <td>Обновление антивирусных баз и компонентов.</td>
+                    <td>Включить автоматическое обновление.</td>
+                </tr>
+                <tr>
+                    <td>Плановое сканирование</td>
+                    <td>Регулярная проверка компьютера.</td>
+                    <td>Настроить периодическую проверку.</td>
+                </tr>
+                <tr>
+                    <td>Веб-защита</td>
+                    <td>Проверка сайтов и загрузок.</td>
+                    <td>Оставить включённой.</td>
+                </tr>
+                <tr>
+                    <td>Проверка USB-устройств</td>
+                    <td>Сканирование подключаемых накопителей.</td>
+                    <td>Включить автоматическую проверку.</td>
+                </tr>
+                <tr>
+                    <td>Карантин</td>
+                    <td>Изоляция обнаруженных подозрительных файлов.</td>
+                    <td>Не восстанавливать файлы без проверки.</td>
+                </tr>
+                <tr>
+                    <td>Уведомления</td>
+                    <td>Сообщения о найденных угрозах и состоянии защиты.</td>
+                    <td>Разрешить важные уведомления.</td>
+                </tr>
+                <tr>
+                    <td>Брандмауэр</td>
+                    <td>Контроль сетевых подключений.</td>
+                    <td>Использовать защиту брандмауэра.</td>
+                </tr>
+                <tr>
+                    <td>Защита от фишинга</td>
+                    <td>Обнаружение поддельных сайтов.</td>
+                    <td>Оставить включённой.</td>
+                </tr>
+                <tr>
+                    <td>Пароль настроек</td>
+                    <td>Ограничение доступа к изменению параметров антивируса.</td>
+                    <td>Использовать при необходимости.</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Общий вывод</h3>
+        <p>
+            В ходе выполнения заданий были изучены основные виды
+            программного обеспечения, функции антивирусных программ,
+            способы восстановления приложений и правила установки
+            программ. Также рассмотрены инструменты для работы с PDF,
+            аудио, видео, видеоконференциями и резервным копированием.
+        </p>
+        <p>
+            Правильная установка и настройка программного обеспечения
+            помогают обеспечить стабильную работу компьютера,
+            защитить информацию и повысить эффективность работы пользователя.
+        </p>
+    </div>
+</section>
+
+<!-- ПЕРЕХОД МЕЖДУ СТРАНИЦАМИ -->
+
+<div class="page-links">
+    <a href="02.11.html" class="page-button" target="_blank">← Предыдущая страница</a>
+    <a href="04.11.html" class="page-button" target="_blank">Следующая страница →</a>
+</div>
+
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+    <div class="container footer-content">
+        <div>2026 Ясмина Байясхан · WD-2-135</div>
+        <div class="footer-note">Учебный проект · Портфолио веб-дизайнера</div>
+    </div>
+</footer>
+
+</body>
+</html>

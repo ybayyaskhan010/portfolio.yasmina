@@ -1,0 +1,659 @@
+/* =====================================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+a {
+    transition: 0.3s;
+}
+
+/* =====================================
+   2. ШАПКА САЙТА
+===================================== */
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #4169d8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.header-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: #667085;
+    font-size: 14px;
+}
+
+.header-nav a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #8992a5;
+    font-size: 13px;
+}
+
+/* =====================================
+   3. ГЛАВНЫЙ БЛОК
+===================================== */
+
+.hero {
+    padding: 80px 0 55px;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #697386;
+    font-size: 17px;
+}
+
+.blue-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   4. РАЗДЕЛЫ
+===================================== */
+
+section {
+    padding: 35px 0;
+    scroll-margin-top: 20px;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #788195;
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   5. КАРТОЧКИ
+===================================== */
+
+.card,
+.item,
+.project-card,
+.record {
+    background: white;
+    border: 1px solid #e9ecf3;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 18px;
+    transition: 0.3s;
+}
+
+.card:hover,
+.item:hover,
+.project-card:hover,
+.record:hover {
+    border-color: #d5def5;
+    box-shadow: 0 10px 30px rgba(30, 50, 90, 0.06);
+}
+
+.card h3,
+.item h3,
+.project-card h3,
+.record h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card p,
+.item p,
+.project-card p,
+.record p {
+    color: #697386;
+    margin-bottom: 10px;
+}
+
+/* СЕТКА КАРТОЧЕК */
+
+.cards-grid,
+.projects-grid,
+.two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* =====================================
+   6. КНОПКИ
+===================================== */
+
+.button,
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #4169d8;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover,
+.btn:hover {
+    background: #3155bd;
+    transform: translateY(-2px);
+}
+
+.button.secondary {
+    background: #edf1fc;
+    color: #4169d8;
+}
+
+.button.secondary:hover {
+    background: #dfe7fc;
+}
+
+.button.danger {
+    background: #fff0f0;
+    color: #bd3d3d;
+}
+
+/* =====================================
+   7. ТЕКСТОВЫЕ ЭЛЕМЕНТЫ
+===================================== */
+
+.tag {
+    display: inline-block;
+    background: #edf1fc;
+    color: #4169d8;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.note {
+    background: #eef2ff;
+    border-left: 4px solid #4169d8;
+    padding: 17px;
+    border-radius: 8px;
+    color: #536078;
+    margin-top: 20px;
+}
+
+.number {
+    color: #4169d8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   8. ИЗОБРАЖЕНИЯ
+===================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.project-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   9. ТАБЛИЦЫ
+===================================== */
+
+.table-wrap,
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    text-align: left;
+    padding: 14px;
+    font-size: 14px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e9ecf3;
+    color: #697386;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f7f8fc;
+}
+
+/* =====================================
+   10. ФОРМЫ
+===================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce1eb;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #17243b;
+    background: white;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4169d8;
+    box-shadow: 0 0 0 3px rgba(65, 105, 216, 0.1);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hint {
+    color: #8992a5;
+    font-size: 12px;
+}
+
+/* =====================================
+   11. СООБЩЕНИЯ
+===================================== */
+
+.message {
+    display: none;
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.message.success {
+    display: block;
+    background: #e9f8ef;
+    color: #267348;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b43b3b;
+}
+
+/* =====================================
+   12. СПИСОК ЗАПИСЕЙ
+===================================== */
+
+.records {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.record-category {
+    display: inline-block;
+    background: #edf1fc;
+    color: #4169d8;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.record-date {
+    color: #8992a5;
+    font-size: 12px;
+}
+
+.record a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4169d8;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.empty {
+    background: white;
+    border: 1px dashed #cbd3e2;
+    padding: 35px;
+    text-align: center;
+    border-radius: 14px;
+    color: #788195;
+    grid-column: 1 / -1;
+}
+
+/* =====================================
+   13. ПОИСК И ФИЛЬТРЫ
+===================================== */
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.search-input,
+.filter-select {
+    width: 100%;
+}
+
+/* =====================================
+   14. БОКОВОЕ МЕНЮ
+===================================== */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(65, 105, 216, 0.25);
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #3155bd;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.08);
+    transition: 0.4s;
+}
+
+#menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecf3;
+}
+
+.panel-header h2 {
+    font-size: 22px;
+}
+
+.close-menu {
+    font-size: 28px;
+    color: #788195;
+    cursor: pointer;
+}
+
+.menu-group {
+    margin-bottom: 23px;
+}
+
+.menu-group h3 {
+    color: #4169d8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.menu-group a {
+    display: block;
+    text-decoration: none;
+    color: #667085;
+    font-size: 14px;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+.menu-group a:hover {
+    background: #f0f3fc;
+    color: #4169d8;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 25, 45, 0.35);
+    z-index: 110;
+    display: none;
+}
+
+#menu-toggle:checked ~ .menu-overlay {
+    display: block;
+}
+
+/* =====================================
+   15. ПОДВАЛ САЙТА
+===================================== */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #c4ccda;
+}
+
+/* =====================================
+   16. АДАПТИВНОСТЬ
+===================================== */
+
+@media (max-width: 850px) {
+
+    .header-nav {
+        display: none;
+    }
+
+    .cards-grid,
+    .projects-grid,
+    .two-columns,
+    .records {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 55px 0 40px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .card,
+    .item,
+    .project-card,
+    .record {
+        padding: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full,
+    .form-actions,
+    .search-input {
+        grid-column: auto;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-icon {
+        right: 15px;
+        width: 52px;
+        height: 52px;
+    }
+}

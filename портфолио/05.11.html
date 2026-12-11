@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диагностика компьютера | Портфолио</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* ШАПКА */
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #4169d8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 14px;
+    color: #45536c;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #667085;
+    font-size: 14px;
+}
+
+/* ГЛАВНЫЙ БЛОК */
+
+.hero {
+    padding: 75px 0;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 18px 0;
+    color: #17243b;
+}
+
+.hero p {
+    color: #667085;
+    font-size: 17px;
+    max-width: 750px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* РАЗДЕЛЫ */
+
+.content-section {
+    padding: 35px 0;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: #17243b;
+}
+
+.section-description {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e9ecf3;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px #17243b12;
+    border-color: #d5def5;
+}
+
+.card h3 {
+    font-size: 20px;
+    color: #17243b;
+    margin: 15px 0;
+}
+
+.card h3:first-child {
+    margin-top: 0;
+}
+
+p {
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+ul, ol {
+    padding-left: 22px;
+    color: #667085;
+}
+
+li {
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+li::marker {
+    color: #4169d8;
+}
+
+/* ТАБЛИЦЫ */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e9ecf3;
+    color: #667085;
+    vertical-align: top;
+}
+
+tr:hover td {
+    background: #f3f6ff;
+}
+
+/* ССЫЛКИ В КАРТОЧКАХ */
+
+.card a {
+    color: #4169d8;
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: #304fae;
+}
+
+/* СХЕМЫ */
+
+.schema {
+    background: #f3f6ff;
+    border: 1px solid #dce5f8;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.schema div {
+    background: white;
+    padding: 14px;
+    margin: 12px auto;
+    border-radius: 10px;
+    max-width: 650px;
+    border: 1px solid #e2e8f5;
+    color: #344563;
+    font-weight: bold;
+}
+
+/* ФОТОГРАФИИ */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.photo-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e9ecf3;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    box-shadow: 0 12px 30px #17243b12;
+    border-color: #d5def5;
+}
+
+.photo-card h3 {
+    font-size: 18px;
+    color: #17243b;
+    margin: 0 0 15px;
+}
+
+.photo-card img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #dce5f5;
+    display: block;
+}
+
+/* ПЕРЕХОДЫ */
+
+.page-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.page-button {
+    background: #4169d8;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.page-button:hover {
+    background: #304fae;
+    transform: translateY(-3px);
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.footer-note {
+    color: #aab3c4;
+}
+
+/* КНОПКА МЕНЮ */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px #4169d855;
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #294eb5;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -10px 0 35px #17243b20;
+    transition: right 0.35s ease;
+}
+
+.menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecf3;
+    padding-bottom: 18px;
+}
+
+.panel-heading h2 {
+    color: #4169d8;
+    font-size: 23px;
+}
+
+.close-menu {
+    font-size: 30px;
+    cursor: pointer;
+    color: #17243b;
+}
+
+.panel-description {
+    color: #8992a3;
+    font-size: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ПОДРАЗДЕЛЫ В МЕНЮ */
+
+.panel-group {
+    margin-bottom: 22px;
+}
+
+.panel-group h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #17243b;
+}
+
+.panel-group a {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.panel-group a:hover {
+    background: #edf1ff;
+    color: #4169d8;
+    padding-left: 18px;
+}
+
+/* ЗАТЕМНЕНИЕ ФОНА */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: #17243b66;
+    z-index: 110;
+    display: none;
+    cursor: pointer;
+}
+
+#menu-toggle:checked ~ .menu-overlay {
+    display: block;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 850px) {
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .page-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-button {
+        text-align: center;
+    }
+
+    .menu-icon {
+        right: 15px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-content">
+        <div class="logo">PERSONAL PORTFOLIO</div>
+
+        <nav>
+            <a href="главная портфолио.html" target="_blank">Главная</a>
+                  </nav>
+
+        <div class="header-text">Портфолио · 2026</div>
+    </div>
+</header>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ МЕНЮ -->
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<!-- БОКОВАЯ ПАНЕЛЬ -->
+
+<aside class="side-panel">
+
+    <div class="panel-heading">
+        <h2>Мои разделы</h2>
+        <label for="menu-toggle" class="close-menu">×</label>
+    </div>
+
+    <p class="panel-description">НАВИГАЦИЯ ПО ПОРТФОЛИО</p>
+
+    <div class="panel-group">
+        <a href="основы it.html" target="_blank"><h3>01. Основы IT</h3></a>
+        <a href="27.10.html"target="_blank">Техника безопасности</a>
+        <a href="28.10.html"target="_blank">Диагностика и обслуживание ПК</a>
+        <a href="02.11.html"target="_blank">Операционные системы</a>
+        <a href="03.11.html"target="_blank">Программное обеспечение</a>
+        <a href="04.11.html"target="_blank">Информационная безопасность</a>
+        <a href="05.11.html"target="_blank">Диагностика компьютера</a>
+
+    </div>
+
+     <div class="panel-group">
+      <a href="figma.html" target="_blank"> <h3>02. Figma</h3></a>
+        <a href="https://www.figma.com/proto/OWILa0JiCRt6Q0PGHw4MfH/Untitled?node-id=1-2&p=f&t=yq1GYcPKTLefaDts-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank">Приют для животных</a>
+        <a href="https://www.figma.com/proto/5DxLpF1rvUGk0SHa8kyNQm/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B0%D0%B3%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%BE?node-id=1-4&starting-point-node-id=1%3A4&t=TS1jW0F9cPwpt5KJ-1" target="_blank">Туристическое агентство</a>
+        <a href="https://www.figma.com/proto/QJgup3afyhsXkHGqMxpazu/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0?node-id=1-2&starting-point-node-id=1%3A2&t=TLKRxtyviqux7UsX-1" target="_blank">Электронная библиотека</a>
+    </div>
+
+
+
+
+    <div class="panel-group">
+        <a href="javascript.html"target="_blank"> <h3>03. JavaScript</h3> </a>
+        <a href="index.html #student-card"target="_blank">Карточка студента</a>
+        <a href="index4.html #calculator"target="_blank">Система оценки успеваемости</a>
+        <a href="index6.html #journal"target="_blank">Электронный журнал</a>
+        <a href="index7.html #arrays"target="_blank">Работа с массивами</a>
+        <a href="index8.html #objects"target="_blank">Работа с объектами</a>
+    </div>
+
+    <div class="panel-group">
+        <a href="uxui.html"target="_blank"> <h3>04. UX/UI-дизайн</h3></a>
+    </div>
+
+    <div class="panel-group">
+      <a href="html css.html"target="_blank"><h3>05. HTML и CSS</h3></a>
+           </div>
+
+    <div class="panel-group">
+        <a href="базаданных.html"target="_blank"><h3>06. Базы данных</h3></a>
+           </div>
+</aside>
+
+<label for="menu-toggle" class="panel-overlay"></label>
+
+<main class="container">
+
+<section class="hero">
+    <div class="subtitle">РАЗДЕЛ 06 · ОСНОВЫ IT</div>
+    <h1>ДИАГНОСТИКА КОМПЬЮТЕРА</h1>
+    <p>Практическая проверка компьютера, его внутренних и внешних устройств, драйверов и установленных программ. Также проводится тестирование клавиатуры и мыши с помощью онлайн-сервисов.</p>
+    <div class="hero-line"></div>
+</section>
+
+<!-- ЗАДАНИЕ 1 -->
+
+<section class="content-section">
+    <h2 class="section-title">1. ДИАГНОСТИКА КОМПЬЮТЕРА ИЛИ НОУТБУКА</h2>
+
+    <p class="section-description">
+        Для выполнения диагностики был выбран ноутбук ASUS TUF Gaming F15 FX507Z14 с операционной системой Windows 11 Pro. Были рассмотрены основные характеристики компьютера, внутренние компоненты, периферийные устройства, драйверы и установленные приложения.
+    </p>
+
+    <div class="card">
+        <h3>Общая информация о компьютере</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Параметр</th><th>Характеристика</th></tr>
+                <tr><td>Модель</td><td>ASUS TUF Gaming F15 FX507Z14</td></tr>
+                <tr><td>Операционная система</td><td>Windows 11 Pro</td></tr>
+                <tr><td>Версия системы</td><td>10.0.26200</td></tr>
+                <tr><td>Процессор</td><td>Intel Core i7-12700H</td></tr>
+                <tr><td>Оперативная память</td><td>16 ГБ</td></tr>
+                <tr><td>Видеокарта</td><td>NVIDIA GeForce RTX 4070 Laptop GPU</td></tr>
+                <tr><td>Встроенная графика</td><td>Intel Iris Xe Graphics</td></tr>
+                <tr><td>Накопитель</td><td>WD PC SN560, 1 ТБ</td></tr>
+                <tr><td>Режим BIOS</td><td>UEFI</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Внутренние устройства компьютера</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Устройство</th><th>Модель или характеристика</th><th>Назначение</th><th>Возможные неисправности и решение</th></tr>
+                <tr><td>Процессор</td><td>Intel Core i7-12700H, 14 ядер</td><td>Обрабатывает данные и команды программ.</td><td>Перегрев. Проверить охлаждение и температуру.</td></tr>
+                <tr><td>Материнская плата</td><td>ASUS FX507Z14</td><td>Соединяет все компоненты компьютера.</td><td>Проблемы с подключением компонентов. Провести диагностику.</td></tr>
+                <tr><td>Оперативная память</td><td>16 ГБ</td><td>Временно хранит данные работающих программ.</td><td>Ошибки памяти. Выполнить проверку памяти.</td></tr>
+                <tr><td>Видеокарта</td><td>NVIDIA GeForce RTX 4070 Laptop GPU</td><td>Обрабатывает графику и видео.</td><td>Снижение производительности. Обновить драйвер.</td></tr>
+                <tr><td>Встроенная графика</td><td>Intel Iris Xe Graphics</td><td>Обеспечивает вывод изображения и повседневную работу.</td><td>Ошибки изображения. Проверить драйвер.</td></tr>
+                <tr><td>SSD</td><td>WD PC SN560, 1 ТБ</td><td>Хранит систему, программы и файлы.</td><td>Ошибки чтения. Проверить состояние накопителя.</td></tr>
+                <tr><td>BIOS</td><td>American Megatrends, FX507Z14.329</td><td>Проверяет оборудование и запускает систему.</td><td>Ошибки запуска. Проверить настройки BIOS.</td></tr>
+                <tr><td>TPM</td><td>TPM 2.0</td><td>Обеспечивает аппаратную защиту данных.</td><td>Проверить состояние модуля в системе.</td></tr>
+                <tr><td>Система охлаждения</td><td>Встроенные вентиляторы</td><td>Отводит тепло от компонентов.</td><td>Перегрев. Очистить систему охлаждения от пыли.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Внешние устройства и периферия</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Устройство</th><th>Модель или тип</th><th>Назначение</th><th>Возможные неисправности и решение</th></tr>
+                <tr><td>Экран</td><td>Integrated Monitor N156HMA-GA1</td><td>Вывод изображения.</td><td>Мерцание или отсутствие изображения. Проверить настройки и драйвер.</td></tr>
+                <tr><td>Клавиатура</td><td>Standard PS/2 Keyboard</td><td>Ввод текста и команд.</td><td>Не работают клавиши. Проверить настройки и драйвер.</td></tr>
+                <tr><td>Тачпад</td><td>ASUS Precision Touchpad</td><td>Управление курсором.</td><td>Не реагирует на касания. Проверить настройки тачпада.</td></tr>
+                <tr><td>Мышь</td><td>HID-совместимая мышь</td><td>Управление курсором.</td><td>Проблемы с движением курсора. Проверить подключение.</td></tr>
+                <tr><td>Веб-камера</td><td>USB2.0 HD UVC WebCam</td><td>Видеосвязь и запись видео.</td><td>Чёрный экран. Проверить разрешения камеры.</td></tr>
+                <tr><td>Микрофон</td><td>Realtek Audio</td><td>Запись и передача голоса.</td><td>Нет звука. Проверить настройки микрофона.</td></tr>
+                <tr><td>Динамики</td><td>Realtek Audio</td><td>Воспроизведение звука.</td><td>Нет звука. Проверить громкость и драйвер.</td></tr>
+                <tr><td>Bluetooth</td><td>Intel Wireless Bluetooth</td><td>Подключение беспроводных устройств.</td><td>Устройства не подключаются. Перезапустить Bluetooth.</td></tr>
+                <tr><td>Wi-Fi</td><td>Intel Wi-Fi 6 AX201</td><td>Подключение к интернету.</td><td>Нет сети. Проверить сетевой адаптер.</td></tr>
+                <tr><td>Ethernet</td><td>Realtek PCIe GbE Family Controller</td><td>Проводное подключение к интернету.</td><td>Нет соединения. Проверить кабель и драйвер.</td></tr>
+                <tr><td>USB-порты</td><td>USB 3.0, USB 3.10, USB4</td><td>Подключение внешних устройств.</td><td>Устройство не определяется. Проверить порт.</td></tr>
+                <tr><td>Батарея</td><td>ACPI-совместимая батарея</td><td>Обеспечивает автономную работу ноутбука.</td><td>Быстро разряжается. Проверить состояние батареи.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Установленные драйверы</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Драйвер</th><th>Назначение</th><th>Возможные проблемы и решение</th></tr>
+                <tr><td>NVIDIA Graphics Driver 566.07</td><td>Работа дискретной видеокарты.</td><td>Ошибки графики. Обновить драйвер.</td></tr>
+                <tr><td>Intel Graphics Driver</td><td>Работа встроенной графики.</td><td>Проблемы с изображением. Проверить версию драйвера.</td></tr>
+                <tr><td>Realtek Audio Driver</td><td>Работа звуковых устройств.</td><td>Нет звука. Переустановить драйвер.</td></tr>
+                <tr><td>Intel Wireless Bluetooth</td><td>Работа Bluetooth.</td><td>Устройства не обнаруживаются. Обновить драйвер.</td></tr>
+                <tr><td>Intel Wi-Fi 6 AX201</td><td>Работа беспроводной сети.</td><td>Проблемы с интернетом. Проверить адаптер.</td></tr>
+                <tr><td>Realtek PCIe GbE</td><td>Работа Ethernet.</td><td>Нет проводного подключения. Проверить драйвер.</td></tr>
+                <tr><td>ASUS System Control Interface v3</td><td>Работа функций и компонентов ASUS.</td><td>Не работают функциональные клавиши. Обновить компонент.</td></tr>
+                <tr><td>Intel Smart Sound Technology</td><td>Обработка аудиосигнала.</td><td>Проблемы с микрофоном и звуком. Проверить аудиодрайвер.</td></tr>
+                <tr><td>USB Controller</td><td>Управление USB-портами.</td><td>Устройства не определяются. Проверить контроллер.</td></tr>
+                <tr><td>Standard NVMe Controller</td><td>Связь системы с SSD.</td><td>Накопитель не определяется. Проверить контроллер.</td></tr>
+                <tr><td>TPM 2.0</td><td>Аппаратная защита и шифрование.</td><td>Проверить состояние модуля безопасности.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Установленные программы</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Программа</th><th>Назначение</th><th>Возможные проблемы и решение</th></tr>
+                <tr><td>Armoury Crate</td><td>Настройка производительности и охлаждения ASUS.</td><td>Обновить или переустановить программу.</td></tr>
+                <tr><td>Aura Creator</td><td>Настройка подсветки совместимых устройств.</td><td>Проверить службу AURA.</td></tr>
+                <tr><td>NVIDIA Control Panel</td><td>Настройка видеокарты.</td><td>Обновить драйвер NVIDIA.</td></tr>
+                <tr><td>Intel Graphics Software</td><td>Настройка встроенной графики.</td><td>Обновить графический драйвер.</td></tr>
+                <tr><td>Microsoft Edge 156.0.4314.58</td><td>Веб-браузер.</td><td>Очистить кэш и обновить браузер.</td></tr>
+                <tr><td>Opera GX 138.0.6044.65</td><td>Веб-браузер.</td><td>Очистить данные браузера.</td></tr>
+                <tr><td>Microsoft Office 2007</td><td>Работа с документами и таблицами.</td><td>Выполнить восстановление Office.</td></tr>
+                <tr><td>Microsoft 365 Copilot</td><td>Работа с функциями искусственного интеллекта.</td><td>Проверить обновления.</td></tr>
+                <tr><td>Foxit Reader 6.2.2</td><td>Просмотр PDF-документов.</td><td>Обновить или переустановить программу.</td></tr>
+                <tr><td>WinRAR 5.60</td><td>Создание и распаковка архивов.</td><td>Проверить архив и обновить программу.</td></tr>
+                <tr><td>Steam 2.10.91.91</td><td>Игровая платформа.</td><td>Проверить файлы игры и обновить клиент.</td></tr>
+                <tr><td>Counter-Strike 2</td><td>Компьютерная игра.</td><td>Проверить файлы игры и драйвер видеокарты.</td></tr>
+                <tr><td>Roblox</td><td>Игровая платформа.</td><td>Обновить или переустановить приложение.</td></tr>
+                <tr><td>KMPlayer 4.2.2.29</td><td>Воспроизведение видео и аудио.</td><td>Обновить программу и кодеки.</td></tr>
+                <tr><td>Microsoft Teams</td><td>Видеоконференции и общение.</td><td>Проверить разрешения камеры и микрофона.</td></tr>
+                <tr><td>WhatsApp</td><td>Обмен сообщениями и звонки.</td><td>Проверить интернет и обновить приложение.</td></tr>
+                <tr><td>Microsoft OneDrive</td><td>Облачное хранение файлов.</td><td>Проверить подключение и синхронизацию.</td></tr>
+                <tr><td>HP Smart</td><td>Настройка принтера и сканера HP.</td><td>Проверить подключение устройства.</td></tr>
+                <tr><td>NCALayer 1.4</td><td>Работа с электронной цифровой подписью.</td><td>Проверить сертификаты и обновить программу.</td></tr>
+                <tr><td>Microsoft Clipchamp</td><td>Редактирование видео.</td><td>Проверить свободное место и обновить приложение.</td></tr>
+                <tr><td>Paint</td><td>Редактирование изображений.</td><td>Выполнить восстановление приложения.</td></tr>
+                <tr><td>Microsoft To Do</td><td>Создание списков задач.</td><td>Проверить синхронизацию и учётную запись.</td></tr>
+                <tr><td>Realtek Audio Console</td><td>Настройка звуковых устройств.</td><td>Проверить аудиодрайвер.</td></tr>
+                <tr><td>Microsoft Visual C++ Redistributable</td><td>Библиотеки для запуска приложений.</td><td>Выполнить восстановление необходимых компонентов.</td></tr>
+                <tr><td>Microsoft .NET Runtime 6.0.16 и 8.0.21</td><td>Среда для запуска приложений .NET.</td><td>Установить подходящую версию.</td></tr>
+                <tr><td>Яндекс 26.10.0.1854</td><td>Браузер и сервисы Яндекса.</td><td>Обновить приложение.</td></tr>
+                <tr><td>Microsoft Defender</td><td>Защита Windows от вредоносных программ.</td><td>Обновить базы и выполнить проверку.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Общий вывод по диагностике</h3>
+        <p>В ходе диагностики были рассмотрены основные характеристики ноутбука ASUS TUF Gaming F15 FX507Z14, его внутренние компоненты, внешние устройства, драйверы и установленные программы. Компьютер оснащён процессором Intel Core i7-12700H, оперативной памятью 16 ГБ, видеокартой NVIDIA GeForce RTX 4070 Laptop GPU и SSD объёмом 1 ТБ. Для поддержания стабильной работы рекомендуется регулярно обновлять драйверы, проверять состояние накопителя, следить за температурой компонентов и выполнять резервное копирование важных файлов.</p>
+    </div>
+</section>
+
+<!-- ЗАДАНИЕ 2 -->
+
+<section class="content-section">
+    <h2 class="section-title">2. ТЕСТИРОВАНИЕ КЛАВИАТУРЫ И МЫШИ</h2>
+
+    <div class="card">
+        <h3>Результаты проверки клавиатуры</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Проверка</th><th>Результат</th></tr>
+                <tr><td>Нажатие отдельных клавиш</td><td>Клавиши отображаются на виртуальной клавиатуре при нажатии.</td></tr>
+                <tr><td>Проверка одновременного нажатия</td><td>На скриншоте отображается тест одновременного нажатия клавиш.</td></tr>
+                <tr><td>Отображение клавиш</td><td>На виртуальной клавиатуре видны нажатые и проверенные клавиши.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Результаты проверки мыши</h3>
+        <div class="table-wrapper">
+            <table>
+                <tr><th>Параметр</th><th>Результат по скриншоту</th></tr>
+                <tr><td>Общее количество кликов</td><td>328</td></tr>
+                <tr><td>Двойные клики</td><td>96</td></tr>
+                <tr><td>Показатель точности</td><td>31,3</td></tr>
+                <tr><td>Прокрутка вверх</td><td>155</td></tr>
+                <tr><td>Прокрутка вниз</td><td>147</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Скриншоты выполненного тестирования</h3>
+
+        <div class="photo-grid">
+            <div class="photo-card">
+                <h3>Проверка мыши</h3>
+                <img src="Снимок экрана 2026-11-05 185449.png" alt="Скриншот проверки мыши">
+            </div>
+
+            <div class="photo-card">
+                <h3>Проверка клавиатуры</h3>
+                <img src="Снимок экрана 2026-11-05 185600.png" alt="Скриншот проверки клавиатуры">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="page-links">
+    <a href="04.11.html" class="page-button" target="_blank">← Предыдущая страница</a>
+    <a href="основы it.html" class="page-button" target="_blank">На главную</a>
+</div>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <div>2026 Ясмина Байясхан · WD-2-135</div>
+        <div class="footer-note">Учебный проект · Портфолио веб-дизайнера</div>
+    </div>
+</footer>
+
+</body>
+</html>

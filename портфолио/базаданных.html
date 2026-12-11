@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Базы данных — Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #4169d8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.header-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: #667085;
+    font-size: 14px;
+}
+
+.header-nav a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #8992a5;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 80px 0 55px;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #697386;
+    font-size: 17px;
+}
+
+.blue-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+section {
+    padding: 30px 0;
+    scroll-margin-top: 20px;
+}
+
+.section-title {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #788195;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e9ecf3;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.field input,
+.field select,
+.field textarea,
+.search-input,
+.filter-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce1eb;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #17243b;
+    background: white;
+    outline: none;
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.search-input:focus,
+.filter-select:focus {
+    border-color: #4169d8;
+    box-shadow: 0 0 0 3px rgba(65,105,216,.1);
+}
+
+.hint {
+    color: #8992a5;
+    font-size: 12px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #4169d8;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.button:hover {
+    background: #3155bd;
+}
+
+.button.secondary {
+    background: #edf1fc;
+    color: #4169d8;
+}
+
+.button.secondary:hover {
+    background: #dfe7fc;
+}
+
+.button.danger {
+    background: #fff0f0;
+    color: #bd3d3d;
+}
+
+.button.danger:hover {
+    background: #ffe0e0;
+}
+
+.button.small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.message {
+    display: none;
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.message.success {
+    display: block;
+    background: #e9f8ef;
+    color: #267348;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b43b3b;
+}
+
+/* СПИСОК ЗАПИСЕЙ */
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.records {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.record {
+    background: white;
+    border: 1px solid #e9ecf3;
+    border-radius: 14px;
+    padding: 23px;
+    overflow-wrap: anywhere;
+}
+
+.record-category {
+    display: inline-block;
+    background: #edf1fc;
+    color: #4169d8;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.record h3 {
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.record p {
+    color: #697386;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.record-date {
+    color: #8992a5;
+    font-size: 12px;
+}
+
+.record a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4169d8;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.record a:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    background: white;
+    border: 1px dashed #cbd3e2;
+    padding: 35px;
+    text-align: center;
+    border-radius: 14px;
+    color: #788195;
+    grid-column: 1 / -1;
+}
+
+/* АДМИНИСТРИРОВАНИЕ */
+
+.admin-status {
+    background: #eef2ff;
+    border-left: 4px solid #4169d8;
+    border-radius: 9px;
+    padding: 16px;
+    color: #536078;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.admin-panel {
+    display: none;
+}
+
+.admin-panel.active {
+    display: block;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    background: white;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    text-align: left;
+    padding: 13px;
+    font-size: 13px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e9ecf3;
+    font-size: 13px;
+}
+
+.admin-buttons {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.admin-info {
+    color: #788195;
+    font-size: 13px;
+    margin-top: 15px;
+}
+/* НАВИГАЦИЯ */
+
+.page-links {
+    margin: 50px 0;
+}
+
+.page-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #4169d8;
+    padding: 13px 23px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.page-button:hover {
+    background: #304fae;
+    transform: translateY(-3px);
+}
+/* ПОДВАЛ */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.footer-note {
+    color: #aab3c4;
+}
+
+/* КНОПКА МЕНЮ */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px #4169d855;
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #294eb5;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -10px 0 35px #17243b20;
+    transition: right 0.35s ease;
+}
+
+.menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecf3;
+    padding-bottom: 18px;
+}
+
+.panel-heading h2 {
+    color: #4169d8;
+    font-size: 23px;
+}
+
+.close-menu {
+    font-size: 30px;
+    cursor: pointer;
+    color: #17243b;
+}
+
+.panel-description {
+    color: #8992a3;
+    font-size: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ПОДРАЗДЕЛЫ В МЕНЮ */
+
+.panel-group {
+    margin-bottom: 22px;
+}
+
+.panel-group h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #17243b;
+}
+
+.panel-group a {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.panel-group a:hover {
+    background: #edf1ff;
+    color: #4169d8;
+    padding-left: 18px;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media(max-width:850px) {
+    .header-nav {
+        display: none;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .form-grid,
+    .records,
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full,
+    .form-actions,
+    .search-input {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-icon {
+        right: 15px;
+        width: 52px;
+        height: 52px;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- ПЕРЕКЛЮЧАТЕЛЬ МЕНЮ -->
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<!-- БОКОВАЯ ПАНЕЛЬ -->
+
+<aside class="side-panel">
+
+    <div class="panel-heading">
+        <h2>Мои разделы</h2>
+        <label for="menu-toggle" class="close-menu">×</label>
+    </div>
+
+    <p class="panel-description">НАВИГАЦИЯ ПО ПОРТФОЛИО</p>
+
+    <div class="panel-group">
+        <a href="основы it.html" target="_blank"><h3>01. Основы IT</h3></a>
+        <a href="27.10.html"target="_blank">Техника безопасности</a>
+        <a href="28.10.html"target="_blank">Диагностика и обслуживание ПК</a>
+        <a href="02.11.html"target="_blank">Операционные системы</a>
+        <a href="03.11.html"target="_blank">Программное обеспечение</a>
+        <a href="04.11.html"target="_blank">Информационная безопасность</a>
+        <a href="05.11.html"target="_blank">Диагностика компьютера</a>
+
+    </div>
+
+     <div class="panel-group">
+      <a href="figma.html" target="_blank"> <h3>02. Figma</h3></a>
+        <a href="https://www.figma.com/proto/OWILa0JiCRt6Q0PGHw4MfH/Untitled?node-id=1-2&p=f&t=yq1GYcPKTLefaDts-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank">Приют для животных</a>
+        <a href="https://www.figma.com/proto/5DxLpF1rvUGk0SHa8kyNQm/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B0%D0%B3%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%BE?node-id=1-4&starting-point-node-id=1%3A4&t=TS1jW0F9cPwpt5KJ-1" target="_blank">Туристическое агентство</a>
+        <a href="https://www.figma.com/proto/QJgup3afyhsXkHGqMxpazu/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0?node-id=1-2&starting-point-node-id=1%3A2&t=TLKRxtyviqux7UsX-1" target="_blank">Электронная библиотека</a>
+    </div>
+
+
+
+
+    <div class="panel-group">
+        <a href="javascript.html"target="_blank"> <h3>03. JavaScript</h3> </a>
+        <a href="index.html #student-card"target="_blank">Карточка студента</a>
+        <a href="index4.html #calculator"target="_blank">Система оценки успеваемости</a>
+        <a href="index6.html #journal"target="_blank">Электронный журнал</a>
+        <a href="index7.html #arrays"target="_blank">Работа с массивами</a>
+        <a href="index8.html #objects"target="_blank">Работа с объектами</a>
+    </div>
+
+    <div class="panel-group">
+        <a href="uxui.html"target="_blank"> <h3>04. UX/UI-дизайн</h3></a>
+    </div>
+
+    <div class="panel-group">
+      <a href="html css.html"target="_blank"><h3>05. HTML и CSS</h3></a>
+           </div>
+
+    <div class="panel-group">
+        <a href="базаданных.html"target="_blank"><h3>06. Базы данных</h3></a>
+           </div>
+</aside>
+
+<label for="menu-toggle" class="panel-overlay"></label>
+
+<!-- ШАПКА -->
+
+<header>
+<div class="container header-content">
+
+<div class="logo">PERSONAL PORTFOLIO</div>
+
+<nav class="header-nav">
+<a href="главная портфолио.html"target="_blank">Главная</a>
+</nav>
+
+<div class="header-text">Портфолио · 2026</div>
+
+</div>
+</header>
+
+<main>
+
+<div class="container">
+
+<!-- ГЛАВНЫЙ БЛОК -->
+
+<div class="hero">
+
+<div class="subtitle">РАЗДЕЛ 06 · ХРАНЕНИЕ ИНФОРМАЦИИ</div>
+
+<h1>БАЗЫ ДАННЫХ</h1>
+
+<p>
+В этом разделе представлена работа с хранением и обработкой
+информации с помощью HTML, CSS и JavaScript.
+Создана интерактивная система, позволяющая добавлять,
+сохранять, просматривать, искать, изменять и удалять записи.
+</p>
+
+<div class="blue-line"></div>
+
+</div>
+
+<!-- ОПИСАНИЕ -->
+
+<section>
+<h2 class="section-title">Работа с данными</h2>
+
+<p class="section-description">
+В проекте используется локальное хранилище браузера localStorage.
+Оно позволяет сохранять информацию и получать её при повторном открытии страницы.
+</p>
+
+<div class="card">
+<h3>Используемые технологии</h3>
+<p><strong>HTML</strong> — создание формы и структуры страницы.</p>
+<p><strong>CSS</strong> — оформление формы, карточек и таблицы.</p>
+<p><strong>JavaScript</strong> — проверка, сохранение, поиск, изменение и удаление информации.</p>
+<p><strong>localStorage</strong> — сохранение записей в браузере.</p>
+</div>
+</section>
+
+<!-- ФОРМА ДОБАВЛЕНИЯ -->
+
+<section id="form-section">
+
+<h2 class="section-title">Добавление информации</h2>
+
+<p class="section-description">
+Заполните форму, чтобы добавить новую запись в коллекцию.
+Поля со звёздочкой обязательны.
+</p>
+
+<div class="card">
+
+<form id="recordForm">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="title">Название проекта *</label>
+<input type="text" id="title" maxlength="60"
+placeholder="Например, Мой новый сайт" required>
+</div>
+
+<div class="field">
+<label for="category">Категория *</label>
+<select id="category" required>
+<option value="">Выберите категорию</option>
+<option value="Figma">Figma</option>
+<option value="JavaScript">JavaScript</option>
+<option value="HTML и CSS">HTML и CSS</option>
+<option value="UX/UI-дизайн">UX/UI-дизайн</option>
+<option value="Другое">Другое</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="description">Описание проекта *</label>
+<textarea id="description" maxlength="500"
+placeholder="Расскажите о проекте..." required></textarea>
+<span class="hint">Не более 500 символов.</span>
+</div>
+
+<div class="field full">
+<label for="link">Ссылка на проект (необязательно)</label>
+<input type="url" id="link"
+placeholder="https://example.com">
+<span class="hint">Можно оставить поле пустым.</span>
+</div>
+
+<div class="form-actions">
+<button type="submit" class="button">Сохранить запись</button>
+<button type="reset" class="button secondary">Очистить форму</button>
+</div>
+
+</div>
+
+</form>
+
+<div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+</div>
+</section>
+
+<!-- СПИСОК ЗАПИСЕЙ -->
+
+<section id="records-section">
+
+<h2 class="section-title">Сохранённые записи</h2>
+
+<p class="section-description">
+Информация автоматически загружается из локального хранилища браузера.
+</p>
+
+<div class="filters">
+
+<input type="search" id="searchInput"
+class="search-input"
+placeholder="Поиск по названию или описанию...">
+
+<select id="categoryFilter" class="filter-select">
+<option value="">Все категории</option>
+<option value="Figma">Figma</option>
+<option value="JavaScript">JavaScript</option>
+<option value="HTML и CSS">HTML и CSS</option>
+<option value="UX/UI-дизайн">UX/UI-дизайн</option>
+<option value="Другое">Другое</option>
+</select>
+
+<select id="sortSelect" class="filter-select">
+<option value="newest">Сначала новые</option>
+<option value="oldest">Сначала старые</option>
+<option value="title">По названию</option>
+</select>
+
+</div>
+
+<div id="recordsList" class="records"></div>
+
+</section>
+
+<!-- УПРАВЛЕНИЕ -->
+
+<section id="admin-section">
+
+<h2 class="section-title">Управление записями</h2>
+
+<p class="section-description">
+Раздел владельца сайта для просмотра, изменения и удаления сохранённой информации.
+</p>
+
+<div class="card">
+
+<div class="admin-status" id="adminStatus">
+Режим владельца выключен. Для управления записями необходимо войти.
+</div>
+
+<div id="loginPanel">
+
+<form id="loginForm">
+
+<div class="form-grid">
+
+<div class="field full">
+<label for="adminPassword">Пароль владельца</label>
+<input type="password" id="adminPassword"
+placeholder="Введите пароль" required>
+</div>
+
+<div class="form-actions">
+<button type="submit" class="button">Войти</button>
+</div>
+
+</div>
+
+</form>
+
+<div id="loginMessage" class="message" role="status"></div>
+
+</div>
+
+<div id="adminPanel" class="admin-panel">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+<h3>Список записей</h3>
+<button type="button" id="logoutButton" class="button secondary">Выйти</button>
+</div>
+
+<div class="admin-table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Название</th>
+<th>Категория</th>
+<th>Дата</th>
+<th>Действия</th>
+</tr>
+</thead>
+
+<tbody id="adminTableBody"></tbody>
+
+</table>
+
+</div>
+
+<p class="admin-info">
+В этом разделе можно изменять и удалять сохранённые записи.
+Контактные данные посетителей в публичном списке не собираются и не отображаются.
+</p>
+
+<!-- ФОРМА РЕДАКТИРОВАНИЯ -->
+
+<div id="editPanel" style="display:none;margin-top:30px;border-top:1px solid #e9ecf3;padding-top:25px">
+
+<h3 style="margin-bottom:18px">Редактирование записи</h3>
+
+<form id="editForm">
+
+<input type="hidden" id="editId">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="editTitle">Название *</label>
+<input type="text" id="editTitle" maxlength="60" required>
+</div>
+
+<div class="field">
+<label for="editCategory">Категория *</label>
+<select id="editCategory" required>
+<option value="Figma">Figma</option>
+<option value="JavaScript">JavaScript</option>
+<option value="HTML и CSS">HTML и CSS</option>
+<option value="UX/UI-дизайн">UX/UI-дизайн</option>
+<option value="Другое">Другое</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="editDescription">Описание *</label>
+<textarea id="editDescription" maxlength="500" required></textarea>
+</div>
+
+<div class="field full">
+<label for="editLink">Ссылка (необязательно)</label>
+<input type="url" id="editLink">
+</div>
+
+<div class="form-actions">
+<button type="submit" class="button">Сохранить изменения</button>
+<button type="button" id="cancelEdit" class="button secondary">Отмена</button>
+</div>
+
+</div>
+</form>
+
+<div id="editMessage" class="message" role="status"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- КНОПКА НА ГЛАВНУЮ -->
+
+<div class="page-links">
+    <a href="главная портфолио.html" class="page-button" target="_blank">
+        ← На главную
+    </a>
+</div>
+
+</div>
+</main>
+<!-- ПОДВАЛ -->
+
+<footer>
+    <div class="container footer-content">
+        <div>2026 Ясмина Байясхан · WD-2-135</div>
+        <div class="footer-note">
+            Учебный проект · Портфолио веб-дизайнера
+        </div>
+    </div>
+</footer>
+
+<script>
+
+/* НАСТРОЙКИ */
+
+const STORAGE_KEY = "portfolio_project_records";
+const ADMIN_PASSWORD = "portfolio2026";
+
+/* ТЕСТОВЫЕ ЗАПИСИ */
+
+const testRecords = [
+{
+id: 1,
+title: "Приют для животных",
+category: "Figma",
+description: "Прототип сайта приюта для поиска питомцев и знакомства с животными.",
+link: "",
+date: "2026-11-20"
+},
+{
+id: 2,
+title: "Туристическое агентство",
+category: "Figma",
+description: "Дизайн сайта туристической компании с информацией о путешествиях.",
+link: "",
+date: "2026-11-21"
+},
+{
+id: 3,
+title: "Электронная библиотека",
+category: "Figma",
+description: "Макет электронной библиотеки с каталогом книг и страницей описания.",
+link: "",
+date: "2026-11-22"
+},
+{
+id: 4,
+title: "Электронный журнал",
+category: "JavaScript",
+description: "Система для хранения списка студентов и управления оценками.",
+link: "",
+date: "2026-11-23"
+},
+{
+id: 5,
+title: "Портфолио веб-дизайнера",
+category: "HTML и CSS",
+description: "Многостраничный сайт с учебными работами и проектами.",
+link: "",
+date: "2026-11-24"
+}
+];
+
+/* ПОЛУЧЕНИЕ ДАННЫХ */
+
+function getRecords() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved === null) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(testRecords));
+            return testRecords;
+        }
+
+        const records = JSON.parse(saved);
+
+        if (!Array.isArray(records)) {
+            throw new Error("Неверный формат данных");
+        }
+
+        return records;
+
+    } catch (error) {
+        console.error(error);
+        showMessage(
+            document.getElementById("formMessage"),
+            "Не удалось загрузить записи из хранилища.",
+            "error"
+        );
+        return [];
+    }
+}
+
+/* СОХРАНЕНИЕ ДАННЫХ */
+
+function saveRecords(records) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        return true;
+    } catch (error) {
+        console.error(error);
+        return false;
+    }
+}
+
+let records = getRecords();
+let isAdmin = false;
+
+/* СООБЩЕНИЯ */
+
+function showMessage(element, text, type) {
+    element.textContent = text;
+    element.className = "message " + type;
+}
+
+/* ФОРМАТ ДАТЫ */
+
+function formatDate(date) {
+    const parts = date.split("-");
+    return parts[2] + "." + parts[1] + "." + parts[0];
+}
+
+/* БЕЗОПАСНАЯ ССЫЛКА */
+
+function validLink(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(value);
+
+        if (url.protocol === "http:" || url.protocol === "https:") {
+            return url.href;
+        }
+
+        return "";
+    } catch {
+        return "";
+    }
+}
+
+/* ПОКАЗ ЗАПИСЕЙ */
+
+function renderRecords() {
+
+    const list = document.getElementById("recordsList");
+
+    list.replaceChildren();
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const category = document.getElementById("categoryFilter").value;
+
+    const sort = document.getElementById("sortSelect").value;
+
+    let filtered = records.filter(record => {
+
+        const text = (record.title + " " + record.description)
+            .toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const matchesCategory =
+            category === "" || record.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    /* СОРТИРОВКА */
+
+    if (sort === "newest") {
+        filtered.sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    if (sort === "oldest") {
+        filtered.sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    if (sort === "title") {
+        filtered.sort((a, b) =>
+            a.title.localeCompare(b.title, "ru")
+        );
+    }
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Записи не найдены.";
+        list.appendChild(empty);
+        return;
+    }
+
+    /* АВТОМАТИЧЕСКОЕ СОЗДАНИЕ КАРТОЧЕК */
+
+    filtered.forEach(record => {
+
+        const card = document.createElement("article");
+        card.className = "record";
+
+        const categoryElement = document.createElement("span");
+        categoryElement.className = "record-category";
+        categoryElement.textContent = record.category;
+
+        const title = document.createElement("h3");
+        title.textContent = record.title;
+
+        const description = document.createElement("p");
+        description.textContent = record.description;
+
+        const date = document.createElement("div");
+        date.className = "record-date";
+        date.textContent = "Дата добавления: " + formatDate(record.date);
+
+        card.appendChild(categoryElement);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(date);
+
+        const safeUrl = validLink(record.link);
+
+        if (safeUrl) {
+            const link = document.createElement("a");
+            link.href = safeUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Открыть проект →";
+            card.appendChild(link);
+        }
+
+        list.appendChild(card);
+    });
+}
+
+/* ДОБАВЛЕНИЕ ЗАПИСИ */
+
+document.getElementById("recordForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById("title").value.trim();
+    const category = document.getElementById("category").value;
+    const description = document.getElementById("description").value.trim();
+    const linkValue = document.getElementById("link").value.trim();
+
+    const message = document.getElementById("formMessage");
+
+    if (!title || !category || !description) {
+        showMessage(message, "Заполните все обязательные поля.", "error");
+        return;
+    }
+
+    if (title.length < 2 || description.length < 5) {
+        showMessage(message, "Название или описание слишком короткое.", "error");
+        return;
+    }
+
+    if (linkValue && !validLink(linkValue)) {
+        showMessage(message, "Введите корректную ссылку с http:// или https://.", "error");
+        return;
+    }
+
+    const newRecord = {
+        id: Date.now(),
+        title: title,
+        category: category,
+        description: description,
+        link: validLink(linkValue),
+        date: new Date().toISOString().slice(0, 10)
+    };
+
+    records.push(newRecord);
+
+    if (saveRecords(records)) {
+
+        this.reset();
+
+        showMessage(message, "Запись успешно добавлена и сохранена!", "success");
+
+        renderRecords();
+        renderAdminTable();
+
+    } else {
+
+        records.pop();
+
+        showMessage(message, "Ошибка сохранения. Проверьте доступное место в браузере.", "error");
+    }
+});
+
+/* ПОИСК, ФИЛЬТРАЦИЯ И СОРТИРОВКА */
+
+document.getElementById("searchInput")
+.addEventListener("input", renderRecords);
+
+document.getElementById("categoryFilter")
+.addEventListener("change", renderRecords);
+
+document.getElementById("sortSelect")
+.addEventListener("change", renderRecords);
+
+/* ВХОД В РЕЖИМ ВЛАДЕЛЬЦА */
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const password = document.getElementById("adminPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    if (password === ADMIN_PASSWORD) {
+
+        isAdmin = true;
+
+        document.getElementById("loginPanel").style.display = "none";
+        document.getElementById("adminPanel").classList.add("active");
+
+        document.getElementById("adminStatus").textContent =
+            "Вы вошли в режим владельца. Теперь доступны операции управления.";
+
+        renderAdminTable();
+
+    } else {
+
+        showMessage(message, "Неверный пароль. Попробуйте ещё раз.", "error");
+    }
+});
+
+/* ВЫХОД */
+
+document.getElementById("logoutButton")
+.addEventListener("click", function() {
+
+    isAdmin = false;
+
+    document.getElementById("adminPanel").classList.remove("active");
+    document.getElementById("loginPanel").style.display = "block";
+
+    document.getElementById("adminPassword").value = "";
+
+    document.getElementById("adminStatus").textContent =
+        "Режим владельца выключен. Для управления записями необходимо войти.";
+
+});
+
+/* ТАБЛИЦА ВЛАДЕЛЬЦА */
+
+function renderAdminTable() {
+
+    if (!isAdmin) return;
+
+    const tbody = document.getElementById("adminTableBody");
+
+    tbody.replaceChildren();
+
+    if (records.length === 0) {
+
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.textContent = "Сохранённых записей пока нет.";
+
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+        return;
+    }
+
+    records.forEach(record => {
+
+        const row = document.createElement("tr");
+
+        const titleCell = document.createElement("td");
+        titleCell.textContent = record.title;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = record.category;
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = formatDate(record.date);
+
+        const actionsCell = document.createElement("td");
+
+        const buttons = document.createElement("div");
+        buttons.className = "admin-buttons";
+
+        const editButton = document.createElement("button");
+        editButton.className = "button small secondary";
+        editButton.textContent = "Изменить";
+        editButton.dataset.action = "edit";
+        editButton.dataset.id = record.id;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "button small danger";
+        deleteButton.textContent = "Удалить";
+        deleteButton.dataset.action = "delete";
+        deleteButton.dataset.id = record.id;
+
+        buttons.appendChild(editButton);
+        buttons.appendChild(deleteButton);
+
+        actionsCell.appendChild(buttons);
+
+        row.appendChild(titleCell);
+        row.appendChild(categoryCell);
+        row.appendChild(dateCell);
+        row.appendChild(actionsCell);
+
+        tbody.appendChild(row);
+    });
+}
+
+/* РЕДАКТИРОВАНИЕ И УДАЛЕНИЕ */
+
+document.getElementById("adminTableBody")
+.addEventListener("click", function(event) {
+
+    if (!isAdmin) return;
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+    const action = button.dataset.action;
+
+    const record = records.find(item => item.id === id);
+
+    if (!record) return;
+
+    if (action === "edit") {
+
+        document.getElementById("editId").value = record.id;
+        document.getElementById("editTitle").value = record.title;
+        document.getElementById("editCategory").value = record.category;
+        document.getElementById("editDescription").value = record.description;
+        document.getElementById("editLink").value = record.link || "";
+
+        document.getElementById("editPanel").style.display = "block";
+
+        document.getElementById("editPanel").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    if (action === "delete") {
+
+        const answer = confirm("Вы действительно хотите удалить эту запись?");
+
+        if (!answer) return;
+
+        const oldRecords = [...records];
+
+        records = records.filter(item => item.id !== id);
+
+        if (saveRecords(records)) {
+
+            renderRecords();
+            renderAdminTable();
+
+        } else {
+
+            records = oldRecords;
+
+            showMessage(
+                document.getElementById("editMessage"),
+                "Не удалось удалить запись.",
+                "error"
+            );
+        }
+    }
+});
+
+/* СОХРАНЕНИЕ ИЗМЕНЕНИЙ */
+
+document.getElementById("editForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!isAdmin) return;
+
+    const id = Number(document.getElementById("editId").value);
+
+    const title = document.getElementById("editTitle").value.trim();
+    const category = document.getElementById("editCategory").value;
+    const description = document.getElementById("editDescription").value.trim();
+    const linkValue = document.getElementById("editLink").value.trim();
+
+    const message = document.getElementById("editMessage");
+
+    if (!title || !category || !description) {
+        showMessage(message, "Заполните обязательные поля.", "error");
+        return;
+    }
+
+    if (title.length < 2 || description.length < 5) {
+        showMessage(message, "Название или описание слишком короткое.", "error");
+        return;
+    }
+
+    if (linkValue && !validLink(linkValue)) {
+        showMessage(message, "Введите корректную ссылку.", "error");
+        return;
+    }
+
+    const index = records.findIndex(item => item.id === id);
+
+    if (index === -1) {
+        showMessage(message, "Запись не найдена.", "error");
+        return;
+    }
+
+    const oldRecord = {...records[index]};
+
+    records[index] = {
+        ...records[index],
+        title: title,
+        category: category,
+        description: description,
+        link: validLink(linkValue)
+    };
+
+    if (saveRecords(records)) {
+
+        showMessage(message, "Изменения успешно сохранены!", "success");
+
+        renderRecords();
+        renderAdminTable();
+
+        document.getElementById("editPanel").style.display = "none";
+        this.reset();
+
+    } else {
+
+        records[index] = oldRecord;
+
+        showMessage(message, "Не удалось сохранить изменения.", "error");
+    }
+});
+
+/* ОТМЕНА РЕДАКТИРОВАНИЯ */
+
+document.getElementById("cancelEdit")
+.addEventListener("click", function() {
+
+    document.getElementById("editPanel").style.display = "none";
+    document.getElementById("editForm").reset();
+
+});
+
+/* ПЕРВОНАЧАЛЬНОЕ ОТОБРАЖЕНИЕ */
+
+renderRecords();
+
+</script>
+
+</body>
+</html>

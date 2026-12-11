@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Техника безопасности | Портфолио</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17243b;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* ШАПКА */
+
+header {
+    background: white;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #4169d8;
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-navigation a {
+    font-size: 14px;
+    color: #17243b;
+    transition: 0.3s;
+}
+
+.main-navigation a:hover {
+    color: #4169d8;
+}
+
+.header-text {
+    color: #667085;
+    font-size: 14px;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+    padding: 75px 0;
+}
+
+.subtitle {
+    color: #4169d8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #667085;
+    font-size: 17px;
+    max-width: 750px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 5px;
+    background: #4169d8;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* ОСНОВНОЕ СОДЕРЖАНИЕ */
+
+.content-section {
+    padding: 35px 0;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+/* КАРТОЧКИ */
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e9ecf3;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px #17243b12;
+    border-color: #d5def5;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #17243b;
+}
+
+.card p {
+    color: #667085;
+    margin-bottom: 15px;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+    color: #667085;
+}
+
+.card li {
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.card li::marker {
+    color: #4169d8;
+}
+
+/* ТАБЛИЦЫ */
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 550px;
+}
+
+th {
+    background: #4169d8;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #e9ecf3;
+    color: #667085;
+}
+
+tr:hover td {
+    background: #f3f6ff;
+}
+
+/* СХЕМА */
+
+.schema {
+    background: #f3f6ff;
+    border: 1px solid #e1e8fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.schema div {
+    background: white;
+    padding: 14px;
+    margin: 10px auto;
+    border-radius: 9px;
+    max-width: 650px;
+    border: 1px solid #e3e9f5;
+    color: #4169d8;
+    font-weight: bold;
+}
+
+/* НАВИГАЦИЯ */
+
+.page-links {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.page-button {
+    display: inline-block;
+    background: #4169d8;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.page-button:hover {
+    background: #294eb5;
+    transform: translateY(-3px);
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #17243b;
+    color: white;
+    padding: 28px 0;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.footer-note {
+    color: #aab3c4;
+}
+
+/* КНОПКА МЕНЮ */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    position: fixed;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px;
+    height: 58px;
+    background: #4169d8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px #4169d855;
+    transition: 0.3s;
+}
+
+.menu-icon:hover {
+    background: #294eb5;
+    transform: translateY(-50%) scale(1.08);
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: -370px;
+    width: 340px;
+    max-width: 90%;
+    height: 100vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px 25px;
+    z-index: 120;
+    box-shadow: -10px 0 35px #17243b20;
+    transition: right 0.35s ease;
+}
+
+.menu-toggle:checked ~ .side-panel {
+    right: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecf3;
+    padding-bottom: 18px;
+}
+
+.panel-heading h2 {
+    color: #4169d8;
+    font-size: 23px;
+}
+
+.close-menu {
+    font-size: 30px;
+    cursor: pointer;
+    color: #17243b;
+}
+
+.panel-description {
+    color: #8992a3;
+    font-size: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* ПОДРАЗДЕЛЫ В МЕНЮ */
+
+.panel-group {
+    margin-bottom: 22px;
+}
+
+.panel-group h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #17243b;
+}
+
+.panel-group a {
+    display: block;
+    color: #667085;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.panel-group a:hover {
+    background: #edf1ff;
+    color: #4169d8;
+    padding-left: 18px;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 850px) {
+    .header-text {
+        display: none;
+    }
+
+    .main-navigation {
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .main-navigation a {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu-icon {
+        right: 18px;
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+
+    .menu-icon:hover {
+        transform: scale(1.08);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ МЕНЮ -->
+
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+<label for="menu-toggle" class="menu-icon">☰</label>
+
+<!-- БОКОВАЯ ПАНЕЛЬ -->
+
+<aside class="side-panel">
+
+    <div class="panel-heading">
+        <h2>Мои разделы</h2>
+        <label for="menu-toggle" class="close-menu">×</label>
+    </div>
+
+    <p class="panel-description">НАВИГАЦИЯ ПО ПОРТФОЛИО</p>
+
+    <div class="panel-group">
+        <a href="основы it.html" target="_blank"><h3>01. Основы IT</h3></a>
+        <a href="27.10.html"target="_blank">Техника безопасности</a>
+        <a href="28.10.html"target="_blank">Диагностика и обслуживание ПК</a>
+        <a href="02.11.html"target="_blank">Операционные системы</a>
+        <a href="03.11.html"target="_blank">Программное обеспечение</a>
+        <a href="04.11.html"target="_blank">Информационная безопасность</a>
+        <a href="05.11.html"target="_blank">Диагностика компьютера</a>
+
+    </div>
+
+     <div class="panel-group">
+      <a href="figma.html" target="_blank"> <h3>02. Figma</h3></a>
+        <a href="https://www.figma.com/proto/OWILa0JiCRt6Q0PGHw4MfH/Untitled?node-id=1-2&p=f&t=yq1GYcPKTLefaDts-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank">Приют для животных</a>
+        <a href="https://www.figma.com/proto/5DxLpF1rvUGk0SHa8kyNQm/%D1%82%D1%83%D1%80%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B0%D0%B3%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%BE?node-id=1-4&starting-point-node-id=1%3A4&t=TS1jW0F9cPwpt5KJ-1" target="_blank">Туристическое агентство</a>
+        <a href="https://www.figma.com/proto/QJgup3afyhsXkHGqMxpazu/%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0?node-id=1-2&starting-point-node-id=1%3A2&t=TLKRxtyviqux7UsX-1" target="_blank">Электронная библиотека</a>
+    </div>
+
+
+
+
+    <div class="panel-group">
+        <a href="javascript.html"target="_blank"> <h3>03. JavaScript</h3> </a>
+        <a href="index.html #student-card"target="_blank">Карточка студента</a>
+        <a href="index4.html #calculator"target="_blank">Система оценки успеваемости</a>
+        <a href="index6.html #journal"target="_blank">Электронный журнал</a>
+        <a href="index7.html #arrays"target="_blank">Работа с массивами</a>
+        <a href="index8.html #objects"target="_blank">Работа с объектами</a>
+    </div>
+
+    <div class="panel-group">
+        <a href="uxui.html"target="_blank"> <h3>04. UX/UI-дизайн</h3></a>
+    </div>
+
+    <div class="panel-group">
+      <a href="html css.html"target="_blank"><h3>05. HTML и CSS</h3></a>
+           </div>
+
+    <div class="panel-group">
+        <a href="базаданных.html"target="_blank"><h3>06. Базы данных</h3></a>
+           </div>
+</aside>
+
+<label for="menu-toggle" class="panel-overlay"></label>
+
+<!-- ШАПКА -->
+
+<header>
+    <div class="container header-content">
+
+        <div class="logo">PERSONAL PORTFOLIO</div>
+
+        <nav class="main-navigation">
+            <a href="главная портфолио.html" target="_blank">Портфолио</a>
+            <a href="28.10.html" target="_blank">Следующий раздел</a>
+        </nav>
+
+        <div class="header-text">Портфолио · 2026</div>
+
+    </div>
+</header>
+
+<main>
+<div class="container">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero">
+
+        <div class="subtitle">РАЗДЕЛ 01 · ОСНОВЫ IT</div>
+
+        <h1>Техника безопасности</h1>
+
+        <p>
+            Правила безопасной работы с компьютерной техникой,
+            периферийными устройствами и оборудованием учебного кабинета.
+        </p>
+
+        <div class="hero-line"></div>
+
+    </section>
+
+    <!-- 02 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">2. Анализ рабочего места пользователя</h2>
+
+        <p class="section-description">
+            Требования к организации безопасного и удобного рабочего места.
+        </p>
+
+        <div class="card">
+
+            <p>
+                Рабочее место должно быть организовано так, чтобы пользователь
+                мог безопасно и удобно работать за компьютером.
+            </p>
+
+            <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Элемент</th>
+                    <th>Оценка состояния</th>
+                    <th>Рекомендация</th>
+                </tr>
+                <tr>
+                    <td>Кресло</td>
+                    <td>Должно быть устойчивым и удобным</td>
+                    <td>Отрегулировать высоту спинки и сиденья</td>
+                </tr>
+                <tr>
+                    <td>Монитор</td>
+                    <td>Экран должен находиться на удобном уровне</td>
+                    <td>Разместить примерно на расстоянии вытянутой руки</td>
+                </tr>
+                <tr>
+                    <td>Клавиатура и мышь</td>
+                    <td>Должны быть расположены удобно</td>
+                    <td>Не напрягать кисти рук</td>
+                </tr>
+                <tr>
+                    <td>Освещение</td>
+                    <td>Не должно создавать блики</td>
+                    <td>Использовать достаточное освещение</td>
+                </tr>
+                <tr>
+                    <td>Кабели</td>
+                    <td>Не должны мешать проходу</td>
+                    <td>Закрепить провода и убрать их с пола</td>
+                </tr>
+                <tr>
+                    <td>Вентиляция</td>
+                    <td>Воздух должен свободно циркулировать</td>
+                    <td>Не закрывать вентиляционные отверстия</td>
+                </tr>
+                <tr>
+                    <td>Розетки</td>
+                    <td>Не должно быть повреждений</td>
+                    <td>Не перегружать розетки и удлинители</td>
+                </tr>
+            </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 03 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">3. Электробезопасность периферийных устройств</h2>
+
+        <div class="card">
+            <ul>
+                <li>Не прикасаться к электроприборам мокрыми руками.</li>
+                <li>Не использовать устройства с повреждёнными кабелями.</li>
+                <li>Не допускать попадания воды и других жидкостей на технику.</li>
+                <li>Перед очисткой отключать устройство от питания.</li>
+                <li>Не перегружать розетки и удлинители.</li>
+                <li>Не разбирать устройства самостоятельно.</li>
+                <li>Использовать исправные розетки и кабели.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- 04 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">4. Типичные ошибки при использовании клавиатуры и мыши</h2>
+
+        <div class="card">
+
+            <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Неправильное действие</th>
+                    <th>Как исправить</th>
+                </tr>
+                <tr>
+                    <td>Приём пищи возле клавиатуры</td>
+                    <td>Не размещать еду и напитки рядом с техникой</td>
+                </tr>
+                <tr>
+                    <td>Сильное нажатие на клавиши</td>
+                    <td>Нажимать спокойно, без лишнего усилия</td>
+                </tr>
+                <tr>
+                    <td>Использование грязными руками</td>
+                    <td>Мыть руки перед работой</td>
+                </tr>
+                <tr>
+                    <td>Резкое натягивание провода мыши</td>
+                    <td>Аккуратно обращаться с кабелем</td>
+                </tr>
+                <tr>
+                    <td>Неправильное положение кистей</td>
+                    <td>Держать руки в удобном и расслабленном положении</td>
+                </tr>
+                <tr>
+                    <td>Загрязнение сенсора мыши</td>
+                    <td>Периодически очищать нижнюю поверхность мыши</td>
+                </tr>
+            </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 05 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">5. Организация рабочего места при длительной работе за монитором</h2>
+
+        <div class="card">
+            <ul>
+                <li>Сидеть прямо, опираясь на спинку кресла.</li>
+                <li>Расположить монитор примерно на расстоянии вытянутой руки.</li>
+                <li>Верхняя часть экрана должна находиться примерно на уровне глаз.</li>
+                <li>Ступни должны стоять на полу или специальной подставке.</li>
+                <li>Клавиатура и мышь должны находиться на удобной высоте.</li>
+                <li>Освещение не должно отражаться от экрана.</li>
+                <li>Делать регулярные перерывы и периодически смотреть вдаль.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- 06 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">6. Безопасная замена картриджа принтера</h2>
+
+        <div class="card">
+            <ol>
+                <li>Остановить текущую печать.</li>
+                <li>Выключить принтер и следовать инструкции производителя.</li>
+                <li>При необходимости подождать, пока внутренние детали остынут.</li>
+                <li>Открыть крышку принтера.</li>
+                <li>Аккуратно извлечь старый картридж.</li>
+                <li>Не прикасаться к контактам и рабочим поверхностям картриджа.</li>
+                <li>Установить совместимый новый картридж.</li>
+                <li>Закрыть крышку и включить принтер.</li>
+                <li>Напечатать пробную страницу.</li>
+            </ol>
+        </div>
+
+    </section>
+
+    <!-- 07 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">7. Сравнение безопасности сканера и МФУ</h2>
+
+        <div class="card">
+
+            <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Устройство</th>
+                    <th>Особенности</th>
+                    <th>Правила безопасности</th>
+                </tr>
+                <tr>
+                    <td>Сканер</td>
+                    <td>Используется для считывания изображений и документов</td>
+                    <td>Не смотреть прямо на источник света, аккуратно закрывать крышку, не ставить тяжёлые предметы на стекло</td>
+                </tr>
+                <tr>
+                    <td>МФУ</td>
+                    <td>Объединяет функции принтера, сканера и копира</td>
+                    <td>Не касаться внутренних движущихся и нагревающихся деталей, соблюдать инструкцию</td>
+                </tr>
+            </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 08 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">8. Безопасное использование наушников и гарнитуры</h2>
+
+        <div class="card">
+            <ul>
+                <li>Устанавливать комфортный уровень громкости.</li>
+                <li>Делать перерывы при длительном использовании.</li>
+                <li>Следить за чистотой амбушюр и микрофона.</li>
+                <li>Не пользоваться устройством с повреждённым проводом.</li>
+                <li>Не использовать наушники там, где важно слышать окружающие звуки.</li>
+                <li>Перед использованием общей гарнитуры очищать её контактные поверхности.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- 09 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">9. Безопасная работа с внешними накопителями</h2>
+
+        <div class="card">
+            <ul>
+                <li>Проверять USB-накопитель антивирусом.</li>
+                <li>Не подключать неизвестные и подозрительные устройства.</li>
+                <li>Не отключать накопитель во время копирования файлов.</li>
+                <li>Использовать безопасное извлечение устройства.</li>
+                <li>Создавать резервные копии важных документов.</li>
+                <li>Не хранить накопители рядом с водой и источниками тепла.</li>
+                <li>Не сохранять на чужие накопители конфиденциальные данные.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- 10 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">10. Действия при повреждении сетевого кабеля</h2>
+
+        <div class="card">
+            <ol>
+                <li>Прекратить использование повреждённого кабеля.</li>
+                <li>Не прикасаться к оголённым проводам.</li>
+                <li>Не пытаться самостоятельно ремонтировать кабель.</li>
+                <li>Сообщить преподавателю или системному администратору.</li>
+                <li>Отключить кабель от оборудования, если это безопасно и разрешено.</li>
+                <li>Заменить его исправным кабелем с помощью ответственного сотрудника.</li>
+                <li>Проверить подключение после замены.</li>
+            </ol>
+        </div>
+
+    </section>
+
+    <!-- 11 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">11. Действия при аварийных ситуациях</h2>
+
+        <div class="card">
+
+            <p>
+                При появлении дыма, искр, необычного запаха или признаков
+                неисправности необходимо:
+            </p>
+
+            <ol>
+                <li>Немедленно прекратить работу.</li>
+                <li>Не прикасаться к неисправному устройству.</li>
+                <li>Сообщить преподавателю или ответственному сотруднику.</li>
+                <li>Отключить питание только в том случае, если это можно сделать безопасно.</li>
+                <li>При пожаре покинуть помещение и действовать по плану эвакуации.</li>
+                <li>Вызвать экстренные службы согласно правилам учебного заведения.</li>
+                <li>Не включать оборудование до проверки специалистом.</li>
+            </ol>
+
+        </div>
+
+    </section>
+
+    <!-- 12 -->
+
+    <section class="content-section">
+
+        <h2 class="section-title">12. Общие правила безопасности при работе с периферией</h2>
+
+        <div class="card">
+
+            <p>
+                Для безопасной эксплуатации компьютерной техники
+                необходимо соблюдать следующие правила:
+            </p>
+
+            <ul>
+                <li>Проверять исправность оборудования перед началом работы.</li>
+                <li>Соблюдать инструкции по эксплуатации.</li>
+                <li>Не разбирать и не ремонтировать устройства самостоятельно.</li>
+                <li>Содержать рабочее место в чистоте.</li>
+                <li>Не допускать попадания жидкости на оборудование.</li>
+                <li>Осторожно обращаться с проводами и разъёмами.</li>
+                <li>Сообщать преподавателю о любых неисправностях.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- ПЕРЕХОД МЕЖДУ СТРАНИЦАМИ -->
+
+    <div class="page-links">
+
+
+        <a href="28.10.html" class="page-button" target="_blank">Следующий раздел →</a>
+
+    </div>
+
+</div>
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+    <div class="container footer-content">
+        <div>2026 Ясмина Байясхан · WD-2-135</div>
+
+        <div class="footer-note">
+            Учебный проект · Портфолио веб-дизайнера
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

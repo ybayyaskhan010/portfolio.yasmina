@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Электронный журнал студентов</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    color: #26334a;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    background: #17243b;
+    color: white;
+    padding: 28px 18px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: #77a5ff;
+}
+
+.nav-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #b9c4d8;
+    text-align: left;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2c4164;
+    color: white;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #8994a8;
+    margin-top: 8px;
+}
+
+.date {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: #64718a;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #17243b08;
+}
+
+.stat-card p {
+    color: #8994a8;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+}
+
+.blue { color: #4169d8; }
+.green { color: #20a477; }
+.red { color: #e45d6b; }
+.orange { color: #e99b42; }
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px #17243b08;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 19px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #4169d8;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+}
+
+.primary-btn:hover {
+    background: #3155bd;
+}
+
+.secondary-btn {
+    background: #edf1fa;
+    color: #4169d8;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.danger-btn {
+    background: #fff0f1;
+    color: #df5261;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 7px;
+}
+
+.edit-btn {
+    background: #edf1fa;
+    color: #4169d8;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+input, select {
+    padding: 11px 13px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #26334a;
+}
+
+input:focus, select:focus {
+    border-color: #4169d8;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    color: #8994a8;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+td {
+    font-size: 14px;
+}
+
+.grade {
+    font-weight: bold;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.status.good {
+    background: #e6f7f0;
+    color: #15966c;
+}
+
+.status.bad {
+    background: #fff0f1;
+    color: #dc5260;
+}
+
+.status.medium {
+    background: #fff5e6;
+    color: #d38b2d;
+}
+
+.empty {
+    text-align: center;
+    color: #8994a8;
+    padding: 25px;
+}
+
+.result-box {
+    background: #f3f6fc;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.action-grid button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #edf1fa;
+    color: #4169d8;
+}
+
+.action-grid button:hover {
+    background: #dfe7fa;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #101a2c99;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    margin-bottom: 13px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+@media (max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav-btn {
+        width: auto;
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    .panel {
+        overflow-x: auto;
+    }
+
+    header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Электронная система учета</div>
+
+    <button class="nav-btn active" onclick="openPage('dashboard', this)">Главная</button>
+    <button class="nav-btn" onclick="openPage('studentsPage', this)">Студенты и управление</button>
+    <button class="nav-btn" onclick="openPage('performancePage', this)">Успеваемость</button>
+    <button class="nav-btn" onclick="openPage('reportsPage', this)">Отчёты</button>
+</aside>
+
+<main class="main">
+
+<header>
+    <div>
+        <h1 id="pageTitle">Главная</h1>
+        <p class="subtitle">Электронный журнал успеваемости студентов</p>
+    </div>
+    <div class="date">Учебный журнал</div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+
+<section class="page active" id="dashboard">
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Всего студентов</p>
+            <h2 class="blue" id="total">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Средний балл</p>
+            <h2 class="blue" id="average">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Успевают</p>
+            <h2 class="green" id="passed">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Не сдали</p>
+            <h2 class="red" id="failed">0</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Последние студенты</h2>
+            <button class="secondary-btn" onclick="openPage('studentsPage')">Все студенты</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Имя студента</th>
+                    <th>Оценка</th>
+                    <th>Результат</th>
+                </tr>
+            </thead>
+            <tbody id="dashboardList"></tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h2>Общая информация</h2>
+        <div class="result-box" id="performanceSummary"></div>
+    </div>
+
+</section>
+
+<!-- СТУДЕНТЫ И УПРАВЛЕНИЕ -->
+
+<section class="page" id="studentsPage">
+
+    <!-- СПИСОК СТУДЕНТОВ -->
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Список студентов</h2>
+            <button class="primary-btn" onclick="openModal('addModal')">+ Добавить студента</button>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Поиск студента..." oninput="renderStudents()">
+
+            <select id="filterSelect" onchange="renderStudents()">
+                <option value="all">Все студенты</option>
+                <option value="passed">Успевают</option>
+                <option value="failed">Не сдали</option>
+            </select>
+
+            <select id="sortSelect" onchange="changeSort()">
+                <option value="original">По добавлению</option>
+                <option value="alphabet">По имени</option>
+                <option value="gradeHigh">Сначала высокие оценки</option>
+                <option value="gradeLow">Сначала низкие оценки</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Имя студента</th>
+                    <th>Оценка</th>
+                    <th>Результат</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody id="studentList"></tbody>
+        </table>
+
+        <div class="empty" id="studentEmpty" style="display:none">
+            Студенты не найдены
+        </div>
+    </div>
+
+    <!-- ДОБАВЛЕНИЕ И УДАЛЕНИЕ -->
+
+    <div class="panel">
+        <h2>Добавление и удаление студентов</h2>
+        <br>
+
+        <div class="controls">
+            <input type="text" id="addName" placeholder="Имя студента">
+            <input type="number" id="addGrade" placeholder="Оценка (0–100)" min="0" max="100">
+            <button class="primary-btn" onclick="addStudent()">Добавить студента</button>
+        </div>
+
+        <div class="controls">
+            <input type="number" id="deleteNumber" placeholder="Номер студента">
+            <button class="danger-btn" onclick="deleteStudent()">Удалить по номеру</button>
+            <button class="secondary-btn" onclick="deleteFirst()">Удалить первого</button>
+            <button class="secondary-btn" onclick="deleteLast()">Удалить последнего</button>
+        </div>
+    </div>
+
+    <!-- ИЗМЕНЕНИЕ ОЦЕНОК -->
+
+    <div class="panel">
+        <h2>Изменение оценок</h2>
+        <br>
+
+        <p style="color:#8994a8; margin-bottom:12px;">
+            Изменение оценки отдельного студента:
+        </p>
+
+        <div class="controls">
+            <input type="number" id="editNumber" placeholder="Номер студента">
+            <input type="number" id="editGrade" placeholder="Новая оценка (0–100)" min="0" max="100">
+            <button class="primary-btn" onclick="editStudent()">Изменить оценку</button>
+        </div>
+
+        <div class="result-box" id="editResult">
+            Здесь появится результат изменения оценки.
+        </div>
+
+        <hr style="border:0; border-top:1px solid #edf0f5; margin:22px 0;">
+
+        <p style="color:#8994a8; margin-bottom:12px;">
+            Изменение оценки сразу всем студентам:
+        </p>
+
+        <div class="controls">
+            <input type="number" id="correctGrade" placeholder="Общая оценка (0–100)" min="0" max="100">
+            <button class="primary-btn" onclick="correctAll()">Изменить всем студентам</button>
+        </div>
+
+        <div class="result-box" id="correctResult">
+            Здесь появится результат массового изменения оценок.
+        </div>
+    </div>
+
+    <!-- СОРТИРОВКА -->
+
+    <div class="panel">
+        <h2>Сортировка списка</h2>
+        <br>
+
+        <div class="action-grid">
+            <button onclick="sortAlphabet()">По алфавиту</button>
+            <button onclick="reverseOrder()">Обратный порядок</button>
+            <button onclick="sortByGrade()">По оценке</button>
+            <button onclick="resetOrder()">Исходный порядок</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- УСПЕВАЕМОСТЬ -->
+
+<section class="page" id="performancePage">
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Отличные оценки (90–100)</p>
+            <h2 class="green" id="excellentCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Хорошие оценки (75–89)</p>
+            <h2 class="blue" id="goodCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Удовлетворительные (50–74)</p>
+            <h2 class="orange" id="satisfactoryCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Неудовлетворительные (0–49)</p>
+            <h2 class="red" id="failedCount">0</h2>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Анализ успеваемости</h2>
+        <br>
+
+        <div class="controls">
+            <select id="gradeCategory">
+                <option value="all">Все категории</option>
+                <option value="excellent">Отличные оценки</option>
+                <option value="good">Хорошие оценки</option>
+                <option value="satisfactory">Удовлетворительные оценки</option>
+                <option value="failed">Неудовлетворительные оценки</option>
+            </select>
+
+            <button class="primary-btn" onclick="showCategory()">Показать</button>
+        </div>
+
+        <div class="result-box" id="categoryResult">
+            Выберите категорию и нажмите «Показать».
+        </div>
+
+        </div>
+
+</section>
+
+<!-- ОТЧЁТЫ -->
+
+<section class="page" id="reportsPage">
+
+    <div class="panel">
+        <h2>Статистика журнала</h2>
+        <div class="result-box" id="reportStatistics"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Результаты студентов</h2>
+        <br>
+        <button class="primary-btn" onclick="generateMessages()">Сформировать отчёт</button>
+        <div class="result-box" id="messagesResult">Нажмите кнопку для формирования отчёта.</div>
+    </div>
+
+    <div class="panel">
+        <h2>Работа с массивом</h2>
+        <br>
+        <div class="action-grid">
+            <button onclick="showFirstThree()">Показать первых трёх</button>
+            <button onclick="showLastThree()">Показать последних трёх</button>
+        </div>
+        <div class="result-box" id="sliceResult">Выберите действие.</div>
+    </div>
+
+</section>
+
+</main>
+
+<!-- ОКНО ДОБАВЛЕНИЯ -->
+
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <h2>Новый студент</h2>
+
+        <input type="text" id="modalName" placeholder="Имя студента">
+        <input type="number" id="modalGrade" placeholder="Оценка от 0 до 100" min="0" max="100">
+
+        <div class="modal-actions">
+            <button class="primary-btn" onclick="addFromModal()">Добавить</button>
+            <button class="secondary-btn" onclick="closeModal()">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<script src="script6.js"></script>
+</body>
+</html>

@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электронный журнал студентов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    color: #26334a;
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    height: 100vh;
+    background: #17243b;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #77a5ff;
+}
+
+.menu-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #71809b;
+    margin: 0 12px 15px;
+}
+
+.nav-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #b9c4d8;
+    text-align: left;
+    padding: 14px 15px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-btn span {
+    display: inline-block;
+    width: 28px;
+    font-size: 18px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #2c4164;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #8391aa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sidebar-bottom span {
+    font-size: 11px;
+    color: #64738e;
+}
+
+.sidebar-line {
+    height: 1px;
+    background: #34425a;
+    margin-bottom: 17px;
+}
+
+/* ОСНОВНАЯ ОБЛАСТЬ */
+
+.main {
+    margin-left: 245px;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #8994a8;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.header-info {
+    background: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    color: #64718a;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: #20a477;
+    border-radius: 50%;
+}
+
+/* ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ПРИВЕТСТВЕННЫЙ БЛОК */
+
+.welcome {
+    background: linear-gradient(115deg, #294b83, #4169d8);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #c5d6ff;
+    margin-bottom: 12px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome span {
+    font-size: 13px;
+    color: #d5e0ff;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    color: #ffffff55;
+    padding: 0 25px;
+}
+
+/* СТАТИСТИКА */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 23px;
+}
+
+.stats-small {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px #17243b08;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.stat-card p {
+    color: #8994a8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+.stat-card small {
+    color: #a0a9b9;
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.blue-bg {
+    background: #edf2ff;
+    color: #4169d8;
+}
+
+.purple-bg {
+    background: #f1edff;
+    color: #8664cc;
+}
+
+.green-bg {
+    background: #e6f7f0;
+    color: #20a477;
+}
+
+.red-bg {
+    background: #fff0f1;
+    color: #e45d6b;
+}
+
+.blue { color: #4169d8; }
+.green { color: #20a477; }
+.red { color: #e45d6b; }
+.orange { color: #e99b42; }
+.purple { color: #8664cc; }
+
+/* ПАНЕЛИ */
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 21px;
+    box-shadow: 0 3px 15px #17243b08;
+}
+
+.panel h2 {
+    font-size: 18px;
+}
+
+.panel h3 {
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.panel-description {
+    color: #8994a8;
+    font-size: 12px;
+    margin: 8px 0 18px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.panel-header p {
+    color: #8994a8;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.large-panel {
+    min-width: 0;
+}
+
+/* КНОПКИ */
+
+button {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-btn {
+    background: #4169d8;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.primary-btn:hover {
+    background: #3155bd;
+}
+
+.secondary-btn {
+    background: #edf1fa;
+    color: #4169d8;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.secondary-btn:hover {
+    background: #dfe7fa;
+}
+
+.danger-btn {
+    background: #fff0f1;
+    color: #df5261;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+}
+
+.danger-btn:hover {
+    background: #ffe0e3;
+}
+
+.edit-btn {
+    background: #edf1fa;
+    color: #4169d8;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+.delete-btn {
+    background: #fff0f1;
+    color: #df5261;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* ПОЛЯ ВВОДА */
+
+input,
+select {
+    padding: 11px 13px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #26334a;
+    font-size: 13px;
+    min-width: 0;
+}
+
+input:focus,
+select:focus {
+    border-color: #4169d8;
+    box-shadow: 0 0 0 2px #4169d81a;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.controls input,
+.controls select {
+    flex: 1;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.form-stack label,
+.form-grid label {
+    font-size: 12px;
+    color: #64718a;
+    margin-bottom: -5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.form-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ТАБЛИЦЫ */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 14px 11px;
+    border-bottom: 1px solid #edf0f5;
+    white-space: nowrap;
+}
+
+th {
+    color: #8994a8;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+td {
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f8f9fc;
+}
+
+.grade {
+    font-weight: bold;
+    color: #4169d8;
+}
+
+/* СТАТУСЫ */
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    display: inline-block;
+}
+
+.status.good {
+    background: #e6f7f0;
+    color: #15966c;
+}
+
+.status.bad {
+    background: #fff0f1;
+    color: #dc5260;
+}
+
+.status.medium {
+    background: #fff5e6;
+    color: #d38b2d;
+}
+
+.empty {
+    text-align: center;
+    color: #8994a8;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* ИНФОРМАЦИОННЫЕ БЛОКИ */
+
+.result-box {
+    background: #f3f6fc;
+    padding: 17px;
+    border-radius: 10px;
+    margin-top: 16px;
+    line-height: 1.9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.separator {
+    height: 1px;
+    background: #edf0f5;
+    margin: 23px 0;
+}
+
+/* СЕТКА ДЕЙСТВИЙ */
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.action-grid button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #edf1fa;
+    color: #4169d8;
+    font-size: 13px;
+}
+
+.action-grid button:hover {
+    background: #dfe7fa;
+}
+
+/* ПОЛОСЫ СТАТИСТИКИ */
+
+.progress-item {
+    margin-top: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.progress-info span:last-child {
+    color: #8994a8;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.fill-green { background: #20a477; }
+.fill-blue { background: #4169d8; }
+.fill-orange { background: #e99b42; }
+.fill-red { background: #e45d6b; }
+
+/* ПРЕПОДАВАТЕЛИ */
+
+.teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.teacher-card {
+    background: #f3f6fc;
+    border: 1px solid #e9edf5;
+    border-radius: 11px;
+    padding: 19px;
+}
+
+.teacher-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #dfe8ff;
+    color: #4169d8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.teacher-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.teacher-card p {
+    font-size: 12px;
+    color: #77839a;
+    margin-top: 7px;
+}
+
+/* МОДАЛЬНЫЕ ОКНА */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #101a2c99;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 27px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 23px;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+}
+
+.modal-header p {
+    font-size: 12px;
+    color: #8994a8;
+    margin-top: 7px;
+}
+
+.close-btn {
+    background: #f0f2f7;
+    color: #64718a;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    font-size: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    text-align: center;
+    color: #9aa4b6;
+    font-size: 12px;
+    padding: 25px 0 10px;
+}
+
+footer span {
+    color: #4169d8;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 17px;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-btn {
+        width: auto;
+        display: inline-block;
+        padding: 10px;
+        margin-bottom: 4px;
+        font-size: 12px;
+    }
+
+    .nav-btn span {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .teacher-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .controls input,
+    .controls select {
+        width: 100%;
+        flex: auto;
+    }
+
+    .action-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Электронный <span>журнал</span></div>
+
+    <p class="menu-title">ГЛАВНОЕ МЕНЮ</p>
+
+    <button class="nav-btn active" onclick="openPage('dashboard', this)">
+     Главная
+    </button>
+
+    <button class="nav-btn" onclick="openPage('studentsPage', this)">
+      Студенты
+    </button>
+
+    <button class="nav-btn" onclick="openPage('performancePage', this)">
+        Успеваемость
+    </button>
+
+    <button class="nav-btn" onclick="openPage('teachersPage', this)">
+        Преподаватели
+    </button>
+
+    <button class="nav-btn" onclick="openPage('reportsPage', this)">
+         Отчёты
+    </button>
+
+    <div class="sidebar-bottom">
+        <div class="sidebar-line"></div>
+        <p>Система управления</p>
+        <span>Учет успеваемости студентов</span>
+    </div>
+</aside>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1 id="pageTitle">Главная</h1>
+            <p class="subtitle">Электронный журнал успеваемости студентов</p>
+        </div>
+
+        <div class="header-info">
+            <div class="online-dot"></div>
+            Система активна
+        </div>
+    </header>
+
+    <!-- ГЛАВНАЯ -->
+
+    <section class="page active" id="dashboard">
+
+        <div class="welcome">
+            <div>
+                <p>ЭЛЕКТРОННЫЙ ЖУРНАЛ</p>
+                <h2>Управление успеваемостью</h2>
+                <span>Контролируйте результаты обучения и оценки студентов</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Всего студентов</p>
+                </div>
+                <h2 class="blue" id="total">0</h2>
+                <small>Общее количество</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Средний балл</p>
+                </div>
+                <h2 class="purple" id="average">0</h2>
+                <small>Средняя успеваемость</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Успевают</p>
+                </div>
+                <h2 class="green" id="passed">0</h2>
+                <small>Оценка от 50 баллов</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Не сдали</p>
+                </div>
+                <h2 class="red" id="failed">0</h2>
+                <small>Оценка ниже 50 баллов</small>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="panel large-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Последние студенты</h2>
+                        <p>Недавно добавленные в журнал</p>
+                    </div>
+                    <button class="secondary-btn" onclick="openPage('studentsPage')">
+                        Все студенты →
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Студент</th>
+                                <th>Группа</th>
+                                <th>Оценка</th>
+                                <th>Результат</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Успеваемость</h2>
+                        <p>Распределение оценок</p>
+                    </div>
+                </div>
+
+                <div id="dashboardCategories"></div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Общая информация</h2>
+                    <p>Текущее состояние журнала</p>
+                </div>
+            </div>
+            <div class="result-box" id="performanceSummary"></div>
+        </div>
+
+    </section>
+
+
+    <!-- СТУДЕНТЫ -->
+
+    <section class="page" id="studentsPage">
+
+        <div class="stats stats-small">
+            <div class="stat-card">
+                <p>Всего студентов</p>
+                <h2 class="blue" id="studentTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Средний балл</p>
+                <h2 class="purple" id="studentAverage">0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Список студентов</h2>
+                    <p>Управление данными и успеваемостью</p>
+                </div>
+
+                <button class="primary-btn" onclick="openModal('addModal')">
+                    + Добавить студента
+                </button>
+            </div>
+
+            <div class="controls">
+                <input type="text" id="searchInput"
+                    placeholder="Поиск по имени..."
+                    oninput="renderStudents()">
+
+                <select id="filterSelect" onchange="renderStudents()">
+                    <option value="all">Все студенты</option>
+                    <option value="passed">Успевают</option>
+                    <option value="failed">Не сдали</option>
+                </select>
+
+                <select id="sortSelect" onchange="renderStudents()">
+                    <option value="original">По добавлению</option>
+                    <option value="alphabet">По имени</option>
+                    <option value="gradeHigh">Сначала высокие оценки</option>
+                    <option value="gradeLow">Сначала низкие оценки</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Имя студента</th>
+                            <th>Возраст</th>
+                            <th>Группа</th>
+                            <th>Оценка</th>
+                            <th>Уровень</th>
+                            <th>Результат</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentList"></tbody>
+                </table>
+            </div>
+
+            <div class="empty" id="studentEmpty" style="display:none">
+                Студенты не найдены.
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="panel">
+                <h2>Добавление и удаление</h2>
+                <p class="panel-description">Быстрое управление списком студентов</p>
+
+                <div class="form-stack">
+                    <input type="text" id="quickName" placeholder="Имя студента">
+                    <input type="number" id="quickAge" placeholder="Возраст" min="1">
+                    <input type="text" id="quickGroup" placeholder="Группа">
+                    <input type="number" id="quickGrade" placeholder="Оценка (0–100)" min="0" max="100">
+
+                    <button class="primary-btn" onclick="addStudent()">
+                        Добавить студента
+                    </button>
+                </div>
+
+                <div class="separator"></div>
+
+                <h3>Удаление студента</h3>
+
+                <div class="controls">
+                    <input type="text" id="deleteName" placeholder="Имя студента">
+                    <button class="danger-btn" onclick="deleteStudent()">
+                        Удалить
+                    </button>
+                </div>
+
+                <div class="result-box" id="addResult">
+                    Здесь появится результат операции.
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Изменение оценок</h2>
+                <p class="panel-description">Управление результатами обучения</p>
+
+                <div class="form-stack">
+                    <select id="editStudentSelect"></select>
+
+                    <input type="number" id="editGrade"
+                        placeholder="Новая оценка (0–100)" min="0" max="100">
+
+                    <button class="primary-btn" onclick="editStudent()">
+                        Изменить оценку
+                    </button>
+                </div>
+
+                <div class="result-box" id="editResult">
+                    Здесь появится результат изменения оценки.
+                </div>
+
+                <div class="separator"></div>
+
+                <h3>Изменить оценку всем студентам</h3>
+
+                <div class="controls">
+                    <input type="number" id="allGrade"
+                        placeholder="Общая оценка (0–100)" min="0" max="100">
+
+                    <button class="secondary-btn" onclick="changeAllGrades()">
+                        Изменить всем
+                    </button>
+                </div>
+
+                <div class="result-box" id="allGradeResult">
+                    Здесь появится результат массового изменения.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <h2>Сортировка списка</h2>
+            <p class="panel-description">Изменение порядка отображения студентов</p>
+
+            <div class="action-grid">
+                <button onclick="sortAlphabet()">По алфавиту</button>
+                <button onclick="sortByGrade()">По оценке</button>
+                <button onclick="reverseOrder()">Обратный порядок</button>
+                <button onclick="resetOrder()">Исходный порядок</button>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- УСПЕВАЕМОСТЬ -->
+
+    <section class="page" id="performancePage">
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Отлично (90–100)</p>
+                <h2 class="green" id="excellentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Хорошо (75–89)</p>
+                <h2 class="blue" id="goodCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Удовлетворительно (50–74)</p>
+                <h2 class="orange" id="satisfactoryCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Неудовлетворительно (0–49)</p>
+                <h2 class="red" id="failedCount">0</h2>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <div class="panel">
+                <h2>Анализ успеваемости</h2>
+                <p class="panel-description">Выберите категорию оценок</p>
+
+                <div class="form-stack">
+                    <select id="gradeCategory">
+                        <option value="all">Все студенты</option>
+                        <option value="excellent">Отличные оценки</option>
+                        <option value="good">Хорошие оценки</option>
+                        <option value="satisfactory">Удовлетворительные оценки</option>
+                        <option value="failed">Неудовлетворительные оценки</option>
+                    </select>
+
+                    <button class="primary-btn" onclick="showCategory()">
+                        Показать результаты
+                    </button>
+                </div>
+
+                <div class="result-box" id="categoryResult">
+                    Выберите категорию и нажмите кнопку.
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Распределение оценок</h2>
+                <p class="panel-description">Количество студентов в каждой категории</p>
+
+                <div id="gradeDistribution"></div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Неудовлетворительные оценки</h2>
+                    <p>Все студенты, получившие меньше 50 баллов</p>
+                </div>
+
+                <button class="primary-btn" onclick="showFailedStudents()">
+                    Показать студентов
+                </button>
+            </div>
+
+            <div class="result-box" id="failedResult">
+                Нажмите кнопку для просмотра результатов.
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ПРЕПОДАВАТЕЛИ -->
+
+    <section class="page" id="teachersPage">
+
+        <div class="stats stats-small">
+            <div class="stat-card">
+                <p>Всего преподавателей</p>
+                <h2 class="blue" id="teacherTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Предметов</p>
+                <h2 class="purple" id="subjectTotal">0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Список преподавателей</h2>
+                    <p>Информация о преподавателях и предметах</p>
+                </div>
+            </div>
+
+            <div class="teacher-grid" id="teacherList"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Назначение оценки преподавателем</h2>
+            <p class="panel-description">
+                Выберите преподавателя, студента и новую оценку
+            </p>
+
+            <div class="form-grid">
+                <div>
+                    <label>Преподаватель</label>
+                    <select id="teacherSelect"></select>
+                </div>
+
+                <div>
+                    <label>Студент</label>
+                    <select id="teacherStudent"></select>
+                </div>
+
+                <div>
+                    <label>Новая оценка</label>
+                    <input type="number" id="teacherGrade"
+                        placeholder="От 0 до 100" min="0" max="100">
+                </div>
+            </div>
+
+            <button class="primary-btn" onclick="assignTeacherGrade()">
+                Назначить оценку
+            </button>
+
+            <div class="result-box" id="teacherResult">
+                Здесь появится результат назначения оценки.
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ОТЧЁТЫ -->
+
+    <section class="page" id="reportsPage">
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Сумма оценок</p>
+                <h2 class="blue" id="reportSum">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Средний балл</p>
+                <h2 class="purple" id="reportAverage">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Максимальная оценка</p>
+                <h2 class="green" id="maxGrade">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Минимальная оценка</p>
+                <h2 class="red" id="minGrade">0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Статистика журнала</h2>
+            <p class="panel-description">Общие результаты обучения</p>
+            <div class="result-box" id="reportStatistics"></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Подробный отчёт</h2>
+                    <p>Результаты каждого студента</p>
+                </div>
+
+                <button class="primary-btn" onclick="generateReport()">
+                    Сформировать отчёт
+                </button>
+            </div>
+
+            <div class="result-box" id="messagesResult">
+                Нажмите кнопку для формирования отчёта.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Работа с массивом студентов</h2>
+            <p class="panel-description">Использование метода slice()</p>
+
+            <div class="action-grid">
+                <button onclick="showFirstThree()">Первые три студента</button>
+                <button onclick="showLastThree()">Последние три студента</button>
+            </div>
+
+            <div class="result-box" id="sliceResult">
+                Выберите действие.
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        Электронный журнал успеваемости <span>© 2026</span>
+    </footer>
+
+</main>
+
+
+<!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ -->
+
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2>Добавить студента</h2>
+                <p>Заполните информацию о новом студенте</p>
+            </div>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <div class="form-stack">
+            <label>Имя студента</label>
+            <input type="text" id="modalName" placeholder="Введите имя">
+
+            <label>Возраст</label>
+            <input type="number" id="modalAge" placeholder="Возраст" min="1">
+
+            <label>Группа</label>
+            <input type="text" id="modalGroup" placeholder="Например, ИС-31">
+
+            <label>Оценка</label>
+            <input type="number" id="modalGrade"
+                placeholder="От 0 до 100" min="0" max="100">
+        </div>
+
+        <div class="modal-actions">
+            <button class="primary-btn" onclick="addFromModal()">Добавить</button>
+            <button class="secondary-btn" onclick="closeModal()">Отмена</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ -->
+
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2>Изменить студента</h2>
+                <p>Редактирование информации</p>
+            </div>
+            <button class="close-btn" onclick="closeEditModal()">×</button>
+        </div>
+
+        <input type="hidden" id="editStudentId">
+
+        <div class="form-stack">
+            <label>Имя</label>
+            <input type="text" id="editName">
+
+            <label>Возраст</label>
+            <input type="number" id="editAge" min="1">
+
+            <label>Группа</label>
+            <input type="text" id="editGroup">
+
+            <label>Оценка</label>
+            <input type="number" id="editStudentGrade" min="0" max="100">
+        </div>
+
+        <div class="modal-actions">
+            <button class="primary-btn" onclick="saveStudentEdit()">Сохранить</button>
+            <button class="secondary-btn" onclick="closeEditModal()">Отмена</button>
+        </div>
+    </div>
+</div>
+
+
+<script src="script7.js"></script>
+</body>
+</html>
+
